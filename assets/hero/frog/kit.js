@@ -249,7 +249,7 @@ vec4 paintClouds(vec2 p, vec3 sky, float t){
     function frame(now) {
       if (dead) return;
       requestAnimationFrame(frame);
-      if (o.fps && window.__ldScroll && now - window.__ldScroll < 220) { last = now; return; }   // site build: nothing drawn while the page scrolls (the push-in is CSS)
+      if (o.fps && window.__ldPauseScroll && window.__ldScroll && now - window.__ldScroll < 220) { last = now; return; }   // site build: the pause while scrolling, off for his test (4 Dec): set window.__ldPauseScroll to bring it back
       if (o.fps && now - last < 1000 / o.fps - 2) return;
       if (o.fps) { var vr = canvas.getBoundingClientRect(); if (vr.bottom < innerHeight * 0.18) { last = now; return; } }   // mostly scrolled away: stop
       const dt = Math.min(0.07, (now - last) / 1000); last = now;
