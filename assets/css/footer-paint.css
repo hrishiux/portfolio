@@ -1,0 +1,4 @@
+/* the footer in dusk colours while the hero sky is at dusk or night (assets/js/footer-paint.js sets html[data-foot]) */
+.foot, .foot::before{ transition:background-color 1.2s ease }
+html[data-foot="dusk"] .foot{ background-color:#1d2342 }
+html[data-foot="dusk"] .foot::before{ background:linear-gradient(to right, rgb(20 16 44 / .72) 0%, rgb(20 16 44 / .5) 40%, rgb(20 16 44 / .14) 62%, transparent 80%) }

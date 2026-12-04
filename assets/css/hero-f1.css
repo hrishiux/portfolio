@@ -1,0 +1,66 @@
+/* F1 tuner (2 Dec 2026), on top of _land.css: the pieces of F1 he can set from the panel (assets/js/_land-f1t.js).
+   With nothing set the page is F1 exactly: every rule here either repeats F1's numbers times a variable that defaults to 1,
+   or only applies when a setting is on. */
+html.ld-f1{ --t-ns:1; --t-rs:1; --t-sp:1; --t-y:1 }
+html.ld-f1 .hero__inner{ padding-top:calc(clamp(7.5rem, 22svh, 12.5rem) * var(--t-y)) }
+html.ld-f1 .hero__name{ font-size:calc(clamp(3.6rem, 9.6vw, 8.6rem) * var(--t-ns)) }
+html.ld-f1 .ld-role{ margin-top:calc(1.05rem * var(--t-sp)); font-size:calc(1.125rem * var(--t-rs)) }
+html.ld-f1 .hero__lede{ margin-top:calc(1.9rem * var(--t-sp)) }
+html.ld-f1 .hero__actions{ margin-top:calc(2.2rem * var(--t-sp)) }
+
+/* product designer above the name */
+html.ld-f1.t-above .ld-role{ margin:0 0 calc(1.1rem * var(--t-sp)) }
+/* product designer in the spaced mono from F2 */
+html.ld-f1.t-mono .ld-role{ font-family:var(--font-mono); font-weight:400; font-size:calc(.95rem * var(--t-rs)); line-height:1.5; letter-spacing:.18em; text-transform:uppercase }
+html.ld-f1.t-mono .ld-role b{ font-weight:400 }
+html.ld-f1.t-mono .ld-role::before{ vertical-align:.12em }
+html.ld-f1.t-nodot .ld-role::before{ content:none }
+html.ld-f1.t-nort .t-rt{ display:none }
+/* the two sentences of the hook */
+html.ld-f1.t-nod .t-d, html.ld-f1.t-nox .t-x{ display:none }
+html.ld-f1.t-nod.t-nox .hero__lede{ display:none }
+html.ld-f1.t-nod .t-x{ display:block }
+
+/* the clock */
+html.ld-f1:not(.t-clk-icon) .ld-chip{ width:auto; height:auto; padding:.45rem .85rem .45rem .6rem; gap:.5rem; justify-content:flex-start }
+html.ld-f1:not(.t-clk-icon) .ld-chip span{ position:static; width:auto; height:auto; overflow:visible; clip-path:none }
+html.ld-f1.t-clk-under .ld-chip{ align-self:flex-start; margin-top:calc(1.6rem * var(--t-sp)) }
+html.ld-f1.t-clk-top .ld-chip{ align-self:flex-start; margin:0 0 calc(1.1rem * var(--t-sp)); padding:0; border:0; background:none; -webkit-backdrop-filter:none; backdrop-filter:none; font:400 .875rem/1 var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--fg) }
+html.ld-f1.t-clk-top .ld-chip svg{ width:16px; height:16px }
+html.ld-f1.t-mono.t-clk-under .ld-chip{ font:400 .8125rem/1 var(--font-mono); letter-spacing:.1em; text-transform:uppercase }
+
+/* the chrome F1 took off, back on request */
+html.ld-f1.t-sc .hero__scroll{ display:inline-flex }
+html.ld-f1.t-nm .nav:not([data-tone="dark"]) .nav__wordmark{ opacity:1; pointer-events:auto }
+
+@media (max-width:759px){
+  html.ld-f1 .hero__inner{ padding-top:calc(6.5rem * var(--t-y)) }
+  html.ld-f1 .hero__name{ font-size:calc(17.4vw * min(var(--t-ns), 1.1)) }
+  html.ld-f1 .ld-role{ margin-top:calc(.8rem * var(--t-sp)); font-size:calc(1rem * var(--t-rs)) }
+  html.ld-f1.t-mono .ld-role{ font-size:calc(.8125rem * var(--t-rs)); letter-spacing:.14em }
+  html.ld-f1.t-above .ld-role{ margin:0 0 calc(.9rem * var(--t-sp)) }
+  html.ld-f1 .hero__lede{ margin-top:calc(1.4rem * var(--t-sp)) }
+  html.ld-f1 .hero__actions{ margin-top:calc(1.7rem * var(--t-sp)) }
+}
+
+/* ---------- the panel ---------- */
+.tp{ position:fixed; z-index:95; right:14px; bottom:calc(var(--bar) + 14px); width:330px; max-height:calc(100svh - var(--bar) - 104px); display:flex; flex-direction:column;
+  background:#12181a; color:#eef3f2; border-radius:14px; box-shadow:0 12px 40px rgb(0 0 0 / .35); font:500 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif }
+.tp button{ font:inherit; color:inherit; cursor:pointer }
+.tp__head{ flex:none; text-align:left; background:none; border:0; padding:12px 14px; font-weight:650 !important; font-size:14px !important }
+.tp__head::after{ content:"–"; float:right; opacity:.7 } .tp__head[aria-expanded="false"]::after{ content:"+" }
+.tp__body{ overflow:auto; padding:0 14px 14px }
+.tp__body[hidden]{ display:none }
+.tp h3{ margin:14px 0 7px; font:600 11px/1 system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#93a6a4 }
+.tp h3:first-child{ margin-top:2px }
+.tp__seg{ display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px }
+.tp__seg button, .tp__tog, .tp__foot button{ background:rgb(255 255 255 / .08); border:0; border-radius:8px; padding:7px 9px; text-align:left }
+.tp__seg button:hover, .tp__tog:hover, .tp__foot button:hover{ background:rgb(255 255 255 / .16) }
+.tp [aria-pressed="true"]{ background:#eef3f2 !important; color:#10201f }
+.tp__row{ display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px }
+.tp__rng{ display:block; margin:6px 0 2px } .tp__rng span{ display:flex; justify-content:space-between; color:#c9d5d4 } .tp__rng output{ font-variant-numeric:tabular-nums; color:#fff }
+.tp__rng input{ width:100%; accent-color:#8fd8cf; margin:4px 0 0 }
+.tp__foot{ display:flex; align-items:center; gap:6px; margin-top:16px; padding-top:12px; border-top:1px solid rgb(255 255 255 / .1) }
+.tp__foot button:disabled{ opacity:.4; cursor:default }
+.tp__msg{ color:#8fd8cf }
+@media (max-width:759px){ .tp{ left:8px; right:8px; width:auto; bottom:calc(var(--bar) + 8px); max-height:62svh } }

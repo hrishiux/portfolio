@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* this site's landing: F1-gem at full size, golden by default with the rise opening once per visit, the hour beside contact (option 3, fixed), "view my work" with a down arrow; any of these can still be changed in the address */
+window.LDQ = function () { var p = new URLSearchParams(location.search), D = { f: 'gem', ts: '100', open: 'calm', tod: '7', scr: '1', push: 'css', navh: '1', par: '2', cycle: '3', post: 'mid', cta: '1', bar: '0', days: 'cycle' }; for (var k in D) { if (!p.has(k)) { p.set(k, D[k]); } } return p; };</script>
+<script>(function () { var q = LDQ(), F = {"1":3,"gem":3,"gemb":3,"gemc":3}, fN = F[q.get('f')] ? q.get('f') : '1', l = F[fN], de = document.documentElement; de.className += ' ld-f ld-f' + fN + (/^gem/.test(fN) ? ' ld-f1 ld-gem' : ''); de.setAttribute('data-l', l >= 1 && l <= 8 ? l : 1);
+  if (q.get('only') === 'hero') { de.classList.add('only-hero'); } if (q.get('bar') !== '0') { de.classList.add('ld-bar'); }
+  var h = q.has('h') ? +q.get('h') : +de.getAttribute('data-l') === 7 ? 20.6 : new Date().getHours() + new Date().getMinutes() / 60; if (!q.has('h') && q.get('open') === 'golden') { h = 17.6; } if (q.get('open') === 'calm') { de.classList.add('ld-calm'); if (/^(day|mid)$/.test(q.get('post') || '')) { de.classList.add('g-post' + q.get('post')); } if (!q.has('h')) { h = 17.6; } var sc = false; try { sc = sessionStorage.getItem('ld-calm') === '1'; } catch (e) {} if (!sc && !q.has('t')) { de.classList.add('ld-calm1'); } } if (q.get('open') === 'rise') { de.classList.add('ld-rise'); if (!q.has('h')) { var sr = false; try { sr = sessionStorage.getItem('ld-rise') === '1'; } catch (e) {} h = 17.6; } } if (!q.has('h') && !q.has('t') && /^seq[12]$/.test(q.get('open') || '')) { h = 22; } if (/^dusk(-light)?$/.test(q.get('theme') || '')) { if (!q.has('h')) { h = 18.8; } de.classList.add('th', 'th-' + q.get('theme')); } if (!q.has('t') && !q.has('h') && /^seq[12]$/.test(q.get('open') || '')) { de.classList.add('ld-opening', 'ld-' + q.get('open')); } if (/^[1-6]$/.test(q.get('day') || '')) { de.setAttribute('data-day', q.get('day')); } de.setAttribute('data-sky', h >= 19.35 || h < 5.3 ? 'night' : h < 7.1 ? 'dawn' : h < 16.7 ? 'day' : h < 18.2 ? 'golden' : 'dusk'); })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hrishikesh Nanda — Product Designer</title>
@@ -15,11 +20,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..800&family=EB+Garamond:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/fonts/home.css?v=20261117a">
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="assets/css/style.css?v=20261115c">
+<link rel="preload" as="script" href="assets/hero/f10/media/still-4k-clean.js">
+<link rel="preload" as="script" href="assets/hero/f11/media/rs.js">
+<link rel="preload" as="script" href="assets/hero/f10/scene-v2.js">
+<link rel="preload" as="script" href="assets/hero/f10/scene-car.js">
+<link rel="preload" as="script" href="assets/hero/frog/kit.js">
+<link rel="preload" as="script" href="assets/hero/frog/painting.js">
+<link rel="stylesheet" href="assets/css/style.css?v=20261115d">
+<link rel="stylesheet" href="assets/css/hero-land.css?v=mx88elmd">
+<link rel="stylesheet" href="assets/css/hero-f1.css?v=mx88elmd">
+<link rel="stylesheet" href="assets/css/hero-gem.css?v=mx88elmd">
+<link rel="stylesheet" href="assets/css/footer-paint.css?v=mx88elmd">
+
 <!-- Analytics: Umami + Microsoft Clarity (live site only, local previews are skipped) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="31c09f8a-bb38-40d1-b682-4d9293501ad0" data-domains="hrishiux.github.io"></script>
 <script type="text/javascript">
@@ -47,30 +61,16 @@
 <main id="main">
 
   <!-- ============================ HERO ============================ -->
-  <section class="hero" id="top">
-    <video class="hero__media" src="assets/video/hero.mp4" poster="assets/img/hero-poster.jpg"
-           autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <div class="hero__wash"></div>
-
-    <div class="hero__inner">
-      <p class="hero__eyebrow label-mono">product designer — designing flows, breaking code, touching grass</p>
-      <h1 class="hero__title">
-        <span class="hero__name">hrishikesh</span>
-      </h1>
-      <p class="hero__lede">
-        Chasing delight since 2021. Experienced with 0-to-1 launches, tricky interaction problems, and systems that have reached over 10M users.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--light" href="#works">view my work <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn--glass" href="about.html">about me</a>
-      </div>
-    </div>
-
-    <div class="hero__foot">
-      <span class="hero__credit label-mono">art: frog picnic by abi toads</span>
-      <a class="hero__scroll label-mono" href="#works">scroll <span class="hero__ring" aria-hidden="true">&darr;</span></a>
-    </div>
-  </section>
+  <section class="hero" id="top"></section>
+<template id="ld-1"><canvas id="ldc" aria-hidden="true"></canvas><div class="ld-wash"></div><div class="hero__inner"><div class="sr"><h1 class="hero__title"><span class="hero__name nowrap">hrishikesh</span></h1></div><div class="ld-row"><div><p class="ld-role"><b>product designer</b> — designing flows, breaking code, <span data-gust>touching grass</span></p><p class="hero__lede"><b>Chasing delight since 2021.</b> Experienced with <span class="nowrap">0-to-1</span> launches, tricky interaction problems, and systems that have reached over 10M users.</p></div><div class="hero__actions"><a class="btn btn--light" href="#works">view my work <span aria-hidden="true">&rarr;</span></a><a class="btn btn--glass" href="about.html">about me</a></div></div></div><div class="hero__foot"><button class="ld-chip" type="button"></button><a class="hero__scroll" href="#works">scroll <span class="hero__ring" aria-hidden="true">&darr;</span></a></div></template>
+<template id="ld-2"><canvas id="ldc" aria-hidden="true"></canvas><div class="ld-wash"></div><div class="hero__inner"><h1 class="hero__title"><span class="hero__name nowrap">hrishikesh</span></h1><p class="ld-role"><b>product designer</b> — designing flows, breaking code, <span data-gust>touching grass</span></p><p class="hero__lede"><b>Chasing delight since 2021.</b> Experienced with <span class="nowrap">0-to-1</span> launches, tricky interaction problems, and systems that have reached over 10M users.</p><div class="hero__actions"><a class="btn btn--light" href="#works">view my work <span aria-hidden="true">&rarr;</span></a><a class="btn btn--glass" href="about.html">about me</a></div></div><div class="hero__foot"><button class="ld-chip" type="button"></button><a class="hero__scroll" href="#works">scroll <span class="hero__ring" aria-hidden="true">&darr;</span></a></div></template>
+<template id="ld-3"><canvas id="ldc" aria-hidden="true"></canvas><div class="ld-wash"></div><div class="hero__inner"><h1 class="hero__title"><span class="hero__name nowrap">hrishikesh</span></h1><p class="ld-role"><b>product designer</b> — designing flows, breaking code, <span data-gust>touching grass</span></p><p class="hero__lede"><b>Chasing delight since 2021.</b> Experienced with <span class="nowrap">0-to-1</span> launches, tricky interaction problems, and systems that have reached over 10M users.</p><div class="hero__actions"><a class="btn btn--light" href="#works">view my work <span aria-hidden="true">&rarr;</span></a><a class="btn btn--glass" href="about.html">about me</a></div></div><div class="hero__foot"><button class="ld-chip" type="button"></button><a class="hero__scroll" href="#works">scroll <span class="hero__ring" aria-hidden="true">&darr;</span></a></div></template>
+<template id="ld-4"><canvas id="ldc" aria-hidden="true"></canvas><div class="ld-wash"></div><div class="hero__inner"><div class="ld-row"><div><p class="ld-role"><b>product designer</b> — designing flows, breaking code, <span data-gust>touching grass</span></p><h1 class="hero__title"><span class="hero__name nowrap">hrishikesh</span></h1></div><div><p class="hero__lede"><b>Chasing delight since 2021.</b> Experienced with <span class="nowrap">0-to-1</span> launches, tricky interaction problems, and systems that have reached over 10M users.</p><div class="hero__actions"><a class="btn btn--light" href="#works">view my work <span aria-hidden="true">&rarr;</span></a><a class="btn btn--glass" href="about.html">about me</a></div></div></div></div><div class="hero__foot"><button class="ld-chip" type="button"></button><a class="hero__scroll" href="#works">scroll <span class="hero__ring" aria-hidden="true">&darr;</span></a></div></template>
+<template id="ld-5"><div class="ld-pic"><canvas id="ldc" aria-hidden="true"></canvas></div><div class="hero__inner"><div class="ld-col"><h1 class="hero__title"><span class="hero__name nowrap">hrishikesh</span></h1><p class="ld-role"><b>product designer</b> — designing flows, breaking code, <span data-gust>touching grass</span></p><p class="hero__lede"><b>Chasing delight since 2021.</b> Experienced with <span class="nowrap">0-to-1</span> launches, tricky interaction problems, and systems that have reached over 10M users.</p><div class="hero__actions"><a class="btn btn--light" href="#works">view my work <span aria-hidden="true">&rarr;</span></a><a class="btn btn--glass" href="about.html">about me</a></div></div></div><div class="hero__foot"><button class="ld-chip" type="button"></button><a class="hero__scroll" href="#works">scroll <span class="hero__ring" aria-hidden="true">&darr;</span></a></div></template>
+<template id="ld-6"><div class="ld-pic"><canvas id="ldc" aria-hidden="true"></canvas><button class="ld-chip" type="button"></button></div><div class="hero__inner"><div class="ld-row"><div><h1 class="hero__title"><span class="hero__name nowrap">hrishikesh</span></h1><p class="ld-role"><b>product designer</b> — designing flows, breaking code, <span data-gust>touching grass</span></p></div><p class="hero__lede"><b>Chasing delight since 2021.</b> Experienced with <span class="nowrap">0-to-1</span> launches, tricky interaction problems, and systems that have reached over 10M users.</p><div class="hero__actions"><a class="btn btn--light" href="#works">view my work <span aria-hidden="true">&rarr;</span></a><a class="btn btn--glass" href="about.html">about me</a></div></div></div></template>
+<template id="ld-7"><canvas id="ldc" aria-hidden="true"></canvas><div class="ld-wash"></div><div class="hero__inner"><h1 class="hero__title"><span class="hero__name nowrap">hrishikesh</span></h1><div class="ld-under"><div><p class="ld-role"><b>product designer</b> — designing flows, breaking code, <span data-gust>touching grass</span></p><p class="hero__lede"><b>Chasing delight since 2021.</b> Experienced with <span class="nowrap">0-to-1</span> launches, tricky interaction problems, and systems that have reached over 10M users.</p></div><div class="hero__actions"><a class="btn btn--light" href="#works">view my work <span aria-hidden="true">&rarr;</span></a><a class="btn btn--glass" href="about.html">about me</a></div></div></div><div class="hero__foot"><button class="ld-chip" type="button"></button><a class="hero__scroll" href="#works">scroll <span class="hero__ring" aria-hidden="true">&darr;</span></a></div></template>
+<template id="ld-8"><canvas id="ldc" aria-hidden="true"></canvas><div class="ld-wash"></div><div class="hero__inner"><div><h1 class="hero__title"><span class="hero__name nowrap">hrishikesh</span></h1><p class="ld-role"><b>product designer</b> — designing flows, breaking code, <span data-gust>touching grass</span></p><p class="hero__lede"><b>Chasing delight since 2021.</b> Experienced with <span class="nowrap">0-to-1</span> launches, tricky interaction problems, and systems that have reached over 10M users.</p></div><ul class="ld-works" aria-label="selected works"><li><a href="work/nao.html"><img src="assets/img/cards/nao-900.webp" alt="" width="900" height="450"><b>NAO 2.0</b><span>product designer — upstox</span></a></li><li><a href="work/up-alert.html"><img src="assets/img/cards/up-alert-900.webp" alt="" width="900" height="450"><b>Up.alert</b><span>sole designer — upstox</span></a></li><li><a href="work/e20-afr/index.html"><img src="assets/img/cards/e20-afr-900.webp" alt="" width="900" height="450"><b>E20 and AFR</b><span>independent — data visualisation</span></a></li><li><a href="work/trophee.html"><img src="assets/img/cards/trophee-900.webp" alt="" width="900" height="450"><b>Trophee</b><span>sole designer — freelance</span></a></li><li><a href="work/ani.html"><img src="assets/img/cards/ani-900.webp" alt="" width="900" height="450"><b>Ani!</b><span>co-founder &amp; founding designer</span></a></li></ul></div><div class="hero__foot"><button class="ld-chip" type="button"></button><a class="hero__scroll" href="#works">scroll <span class="hero__ring" aria-hidden="true">&darr;</span></a></div></template>
+<script>document.getElementById('top').append(document.getElementById('ld-' + document.documentElement.getAttribute('data-l')).content.cloneNode(true));</script>
 
   <!-- ============================ WORKS ============================ -->
   <section class="section section--works" id="works">
@@ -82,7 +82,7 @@
         <li class="card card--feature card--img reveal" style="--card-bg:#f7f7fe; --pos-split:right 45%; --pos-mobile:74% 50%">
           <a class="card__link" href="work/nao.html">
             <span class="card__media" aria-hidden="true">
-              <img src="assets/img/cards/nao.jpg" srcset="assets/img/cards/nao-900.jpg 900w, assets/img/cards/nao.jpg 1774w" sizes="(min-width:1280px) 880px, (min-width:768px) 70vw, 100vw" alt="" width="1774" height="887" loading="lazy" decoding="async">
+              <img src="assets/img/cards/nao.webp" srcset="assets/img/cards/nao-900.webp 900w, assets/img/cards/nao.webp 1774w" sizes="(min-width:1280px) 880px, (min-width:768px) 70vw, 100vw" alt="" width="1774" height="887" loading="lazy" decoding="async">
             </span>
             <div class="card__body">
               <span class="card__badges"><span class="card__badge card__badge--feat label-mono"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.3.5-3.2 2.9.9 4.3L8 11.1l-3.9 2.2.9-4.3L1.8 6.1l4.3-.5z"/></svg>featured</span><span class="card__badge card__badge--try label-mono"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v10l2.6-2.4 1.7 3.9 1.7-.8-1.7-3.8H12z"/></svg>clickable flows</span></span>
@@ -97,7 +97,7 @@
         <li class="card card--half card--img reveal" style="--card-bg:#fbfaff; --pos:66% 50%">
           <a class="card__link" href="work/up-alert.html">
             <span class="card__media" aria-hidden="true">
-              <img src="assets/img/cards/up-alert-900.jpg" srcset="assets/img/cards/up-alert-900.jpg 900w, assets/img/cards/up-alert.jpg 1774w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1774" height="887" loading="lazy" decoding="async">
+              <img src="assets/img/cards/up-alert-900.webp" srcset="assets/img/cards/up-alert-900.webp 900w, assets/img/cards/up-alert.webp 1774w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1774" height="887" loading="lazy" decoding="async">
             </span>
             <div class="card__body">
               <span class="card__badges"><span class="card__badge label-mono">internal tool</span><span class="card__badge card__badge--try label-mono"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v10l2.6-2.4 1.7 3.9 1.7-.8-1.7-3.8H12z"/></svg>working prototype</span></span>
@@ -112,7 +112,7 @@
         <li class="card card--half card--img reveal" style="--card-bg:#f2fdfc; --pos:72% 50%">
           <a class="card__link" href="work/e20-afr/index.html">
             <span class="card__media" aria-hidden="true">
-              <img src="assets/img/cards/e20-afr.jpg?v=3" srcset="assets/img/cards/e20-afr-900.jpg?v=3 900w, assets/img/cards/e20-afr.jpg?v=3 1672w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1672" height="836" loading="lazy" decoding="async">
+              <img src="assets/img/cards/e20-afr.webp?v=3" srcset="assets/img/cards/e20-afr-900.webp?v=3 900w, assets/img/cards/e20-afr.webp?v=3 1672w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1672" height="836" loading="lazy" decoding="async">
             </span>
             <div class="card__body">
               <span class="card__badges"><span class="card__badge label-mono">data visualisation</span></span>
@@ -127,7 +127,7 @@
         <li class="card card--half card--img reveal" style="--card-bg:#fdf9f3; --pos:74% 50%">
           <a class="card__link" href="work/trophee.html">
             <span class="card__media" aria-hidden="true">
-              <img src="assets/img/cards/trophee-900.jpg" srcset="assets/img/cards/trophee-900.jpg 900w, assets/img/cards/trophee.jpg 1774w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1774" height="712" loading="lazy" decoding="async">
+              <img src="assets/img/cards/trophee-900.webp" srcset="assets/img/cards/trophee-900.webp 900w, assets/img/cards/trophee.webp 1774w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1774" height="712" loading="lazy" decoding="async">
             </span>
             <div class="card__body">
               <span class="card__badges"><span class="card__badge label-mono">web3</span><span class="card__badge card__badge--try label-mono"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v10l2.6-2.4 1.7 3.9 1.7-.8-1.7-3.8H12z"/></svg>working prototype</span></span>
@@ -142,7 +142,7 @@
         <li class="card card--half card--img reveal" style="--card-bg:#fdf4f4; --pos:68% 50%">
           <a class="card__link" href="work/ani.html">
             <span class="card__media" aria-hidden="true">
-              <img src="assets/img/cards/ani-900.jpg?v=2" srcset="assets/img/cards/ani-900.jpg?v=2 900w, assets/img/cards/ani.jpg?v=2 1774w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1774" height="887" loading="lazy" decoding="async">
+              <img src="assets/img/cards/ani-900.webp?v=2" srcset="assets/img/cards/ani-900.webp?v=2 900w, assets/img/cards/ani.webp?v=2 1774w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1774" height="887" loading="lazy" decoding="async">
             </span>
             <div class="card__body">
               <span class="card__badges"><span class="card__badge label-mono">social app</span><span class="card__badge card__badge--try label-mono"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v10l2.6-2.4 1.7 3.9 1.7-.8-1.7-3.8H12z"/></svg>working prototype</span></span>
@@ -157,8 +157,8 @@
         <li class="card card--half card--img reveal" style="--card-bg:#fbfbff; --pos:74% 50%">
           <a class="card__link" href="work/other-upstox.html">
             <span class="card__media card__media--pair" aria-hidden="true">
-              <img src="assets/img/cards/dev-api-900.jpg" srcset="assets/img/cards/dev-api-900.jpg 900w, assets/img/cards/dev-api.jpg 1774w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1774" height="887" loading="lazy" decoding="async">
-              <img src="assets/img/cards/invest-logos-900.jpg" srcset="assets/img/cards/invest-logos-900.jpg 900w, assets/img/cards/invest-logos.jpg 1774w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1774" height="887" loading="lazy" decoding="async">
+              <img src="assets/img/cards/dev-api-900.webp" srcset="assets/img/cards/dev-api-900.webp 900w, assets/img/cards/dev-api.webp 1774w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1774" height="887" loading="lazy" decoding="async">
+              <img src="assets/img/cards/invest-logos-900.webp" srcset="assets/img/cards/invest-logos-900.webp 900w, assets/img/cards/invest-logos.webp 1774w" sizes="(min-width:1280px) 600px, (min-width:768px) 50vw, 100vw" alt="" width="1774" height="887" loading="lazy" decoding="async">
             </span>
             <div class="card__body">
               <h3 class="card__name">Other Upstox work<svg class="card__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
@@ -243,7 +243,7 @@
     <p class="foot__lede">Currently open to product design roles, anywhere in the world, and happy to relocate. Feel free to look through the projects, check out the CV, or drop an email to chat.</p>
     <div class="foot__actions">
       <a class="btn btn--solid" href="mailto:hrishi.ux@gmail.com">email me <span aria-hidden="true">&rarr;</span></a>
-      <a class="btn btn--ghost" href="assets/docs/Hrishikesh-Nanda-CV.pdf?v=22">
+      <a class="btn btn--ghost" href="assets/docs/Hrishikesh-Nanda-CV.pdf?v=26">
         <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
         view my cv
       </a>
@@ -257,7 +257,9 @@
 </footer>
 
 <script src="assets/js/main.js?v=20261113b"></script>
-<script src="assets/js/footer-hill.js?v=20261114a" defer></script>
-<script src="assets/js/console-card.js?v=20261104a" defer></script>
+<script src="assets/js/footer-paint.js?v=mx88elmd" defer></script>
+<script src="assets/js/console-card.js?v=20261201a" defer></script>
+<script src="assets/js/hero.js?v=mx88elmd"></script>
+<script src="assets/js/hero-gem.js?v=mx88elmd"></script>
 </body>
 </html>

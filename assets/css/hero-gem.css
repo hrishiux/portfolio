@@ -1,0 +1,414 @@
+/* F1-gem (3 Dec 2026): words and buttons only, on top of F1 (_land.css, _land-f1t.css). Markup: assets/js/_land-gem.js.
+   :root.ld-gem beats F1's html.ld-f1 rules without !important. The page, sky, shading, nav and clock stay F1's. */
+
+/* glass for the secondary buttons, by the hour (Gemini's values) */
+:root.ld-gem{ --g-glass:rgb(255 255 255 / .52); --g-shadow:rgb(6 38 44 / .45) }
+:root.ld-gem[data-sky="dawn"]{ --g-glass:rgb(255 245 240 / .56) }
+:root.ld-gem[data-sky="golden"]{ --g-glass:rgb(255 249 235 / .56) }
+:root.ld-gem[data-sky="dusk"]{ --g-glass:rgb(24 18 52 / .48); --g-shadow:rgb(8 6 20 / .5) }
+:root.ld-gem[data-sky="night"]{ --g-glass:rgb(10 18 38 / .52); --g-shadow:rgb(2 6 16 / .55) }
+
+:root.ld-gem .hero__inner{ padding-top:clamp(7rem, 20svh, 11.5rem) }
+:root.ld-gem .hero__name{ margin-left:-.045em; font-size:calc(clamp(3.6rem, 9.2vw, 8.2rem) * var(--g-ts, 1)); letter-spacing:-.042em; line-height:.86 }
+:root.ld-gem .hero__actions{ margin-top:2rem; gap:.75rem }
+:root.ld-gem .ld-role::before{ content:none }
+:root.ld-gem .ld-role [data-gust]{ text-decoration:none }
+
+/* ---------- gem: Gemini's hierarchy ---------- */
+:root.ld-fgem .ld-role{ margin:0 0 .85rem; max-width:34rem; font-size:calc(.9375rem * var(--g-ta, 1)); line-height:1.45; letter-spacing:.005em; color:var(--fg-2) }
+:root.ld-fgem .ld-role b{ font-weight:700; color:var(--fg) }
+.g-sep{ opacity:.45; margin-inline:.25rem }
+:root.ld-fgem .hero__lede{ margin-top:1.75rem; max-width:31.5rem; font-size:calc(1.0625rem * var(--g-ta, 1)); line-height:1.58; text-wrap:pretty }
+:root.ld-fgem .hero__lede b{ display:block; margin-bottom:.25rem; font-size:calc(1.1875rem * var(--g-ta, 1)); font-weight:700; letter-spacing:-.015em }
+
+/* buttons shared by gem and gemc: a shadowed solid one with an arrow that nudges, and a glass one */
+:root.ld-gem .btn{ padding:.92rem 1.45rem; border-radius:12px; font-size:.96875rem; transition:background-color .35s ease, color .35s ease, border-color .35s ease, transform .2s ease, box-shadow .25s ease }
+:root.ld-gem .btn--light{ box-shadow:0 8px 20px -10px var(--g-shadow) }
+:root.ld-gem .btn--light:hover{ background:color-mix(in oklab, var(--fg) 88%, #fff); transform:translateY(-1px); box-shadow:0 12px 24px -10px var(--g-shadow) }
+.g-arrow{ display:inline-block; transition:transform .2s ease }
+:root.ld-gem a:hover .g-arrow{ transform:translateX(3px) }
+:root.ld-gem .btn--glass{ background:var(--g-glass); border:1px solid color-mix(in oklab, var(--fg) 26%, transparent); -webkit-backdrop-filter:blur(10px) saturate(1.2); backdrop-filter:blur(10px) saturate(1.2) }
+:root.ld-gem .btn--glass:hover{ background:color-mix(in oklab, var(--fg) 12%, var(--g-glass)); border-color:color-mix(in oklab, var(--fg) 52%, transparent); transform:translateY(-1px) }
+
+/* ---------- gemb: kicker, name, one sentence, credentials; a pill and a text link ---------- */
+.g-kick{ margin:0 0 1rem; font:400 calc(.8125rem * var(--g-ta, 1))/1 var(--font-mono); letter-spacing:.16em; text-transform:uppercase; color:var(--fg); display:flex; align-items:center; transition:color .9s ease }
+.g-dot{ width:4px; height:4px; margin:0 .85em; border-radius:50%; background:currentColor; opacity:.55 }
+.g-copy{ margin-top:1.6rem; max-width:32rem }
+.g-line{ margin:0; font:500 calc(1.375rem * var(--g-ta, 1))/1.35 var(--font-display); letter-spacing:-.015em; color:var(--fg); text-wrap:balance; transition:color .9s ease }
+.g-cred{ display:flex; flex-wrap:wrap; margin:.7rem 0 0; font:400 calc(.9375rem * var(--g-ta, 1))/1.6 var(--font-display); color:var(--fg-2); transition:color .9s ease }
+.g-cred span + span::before{ content:"·"; margin:0 .55em; opacity:.55 }
+.g-link{ display:inline-flex; align-items:center; gap:.4rem; font:500 .96875rem/1 var(--font-display); letter-spacing:-.01em; color:var(--fg); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.35em;
+  text-decoration-color:color-mix(in oklab, var(--fg) 40%, transparent); transition:text-decoration-color .2s ease, color .9s ease }
+.g-link:hover{ text-decoration-color:var(--fg) }
+
+/* ---------- gemc: name over a spec row, one sentence, the two buttons joined ---------- */
+.g-spec{ align-self:flex-start; width:max-content; max-width:100%; display:inline-grid; grid-template-columns:repeat(3, auto); gap:0 2.5rem; margin:1.4rem 0 0; padding-top:1rem; border-top:1px solid color-mix(in oklab, var(--fg) 32%, transparent); transition:border-color .9s ease }
+.g-spec dt{ margin:0 0 .4rem; font:400 .6875rem/1 var(--font-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--fg-2); transition:color .9s ease }
+.g-spec dd{ margin:0; font:600 calc(1.0625rem * var(--g-ta, 1))/1.3 var(--font-display); letter-spacing:-.01em; color:var(--fg); transition:color .9s ease }
+:root.ld-fgemc .g-line{ margin-top:1.5rem; max-width:30rem; font-size:calc(1.1875rem * var(--g-ta, 1)); font-weight:400; color:var(--fg-2) }
+
+@media (max-width:759px){
+  :root.ld-gem .hero__inner{ padding-top:6.5rem }
+  :root.ld-gem .hero__name{ font-size:calc(16.5vw * var(--g-ts, 1)) }
+  :root.ld-gem .hero__actions{ margin-top:1.6rem }
+  :root.ld-gem .btn{ padding:.85rem 1.15rem; font-size:.9375rem }
+  :root.ld-fgem .ld-role{ font-size:.875rem; margin-bottom:.65rem }
+  :root.ld-fgem .ld-role b{ display:block } :root.ld-fgem .g-sep{ display:none }
+  .g-cred{ flex-direction:column; line-height:1.55 } .g-cred span + span::before{ content:none }
+  :root.ld-fgem .hero__lede{ margin-top:1.35rem; font-size:1rem }
+  :root.ld-fgem .hero__lede b{ font-size:1.125rem }
+  .g-kick{ font-size:.6875rem; letter-spacing:.12em; margin-bottom:.8rem }
+  .g-copy{ margin-top:1.2rem } .g-line{ font-size:1.1875rem } .g-cred{ font-size:.875rem }
+  .g-spec{ grid-template-columns:auto auto; gap:.9rem 1.75rem } .g-spec div:last-child{ grid-column:1 / -1 }
+  :root.ld-fgemc .g-line{ font-size:1.0625rem; margin-top:1.2rem }
+}
+/* the clock stays F1's sun/moon button for now (the tuner, which sets it on F1, does not run here) */
+:root.ld-gem.ld-gem .ld-chip{ width:2.5rem; height:2.5rem; padding:0; justify-content:center; gap:0 }
+:root.ld-gem.ld-gem .ld-chip span{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+
+/* ================= round 2 (3 Dec): his notes on F1-gem ================= */
+
+/* ---------- "view my work" says it goes down (?cta=1…4); "about me" opens a page, so its arrow points across ---------- */
+.g-arrow svg{ width:15px; height:15px; display:block }
+:root.g-cta .btn--light{ gap:.6rem }
+:root.g-cta a:hover .g-arrow{ transform:none }
+:root.g-cta .btn--light:hover .g-arrow{ transform:translateY(3px) }
+:root.g-cta .btn--glass:hover .g-side{ transform:translateX(3px) }
+.g-side{ opacity:.7 }
+/* 1 · the arrow points down and bobs once every few seconds */
+:root.g-cta1 .btn--light .g-arrow{ animation:g-bob 3.6s ease-in-out 1.2s infinite }
+@keyframes g-bob{ 0%, 70%, 100%{ transform:translateY(0) } 78%{ transform:translateY(4px) } 86%{ transform:translateY(0) } 92%{ transform:translateY(2px) } }
+/* 2 · it says how many works are waiting below */
+.g-count{ margin-left:.15rem; padding:.2rem .42rem; border-radius:6px; font:500 .75rem/1 var(--font-mono); letter-spacing:.04em; background:color-mix(in oklab, var(--on-fg, var(--cream)) 18%, transparent); background:color-mix(in oklab, currentColor 16%, transparent) }
+/* 3 · a hairline runs from the button down to the fold, with a dot travelling along it */
+:root.g-cta3 .btn--light{ position:relative; overflow:visible }
+.g-guide{ position:absolute; left:1.45rem; top:calc(100% + 10px); width:1px; height:calc(100svh - var(--g-btn-y, 560px) - 70px); background:linear-gradient(to bottom, color-mix(in oklab, var(--fg) 45%, transparent), transparent); pointer-events:none }
+.g-guide i{ position:absolute; left:-2px; top:0; width:5px; height:5px; border-radius:50%; background:var(--fg); animation:g-run 2.8s cubic-bezier(.5, 0, .5, 1) 1s infinite }
+@keyframes g-run{ 0%{ top:0; opacity:0 } 15%{ opacity:1 } 85%{ opacity:.8 } 100%{ top:100%; opacity:0 } }
+/* 4 · a scroll wheel in place of the arrow; its wheel rolls down */
+.g-wheel{ width:12px !important; height:17px !important }
+.g-wheel__dot{ animation:g-wheel 2s ease-in-out infinite }
+@keyframes g-wheel{ 0%{ transform:translateY(0); opacity:1 } 60%{ transform:translateY(6px); opacity:0 } 61%{ transform:translateY(0); opacity:0 } 100%{ opacity:1 } }
+@media (prefers-reduced-motion: reduce){ :root.g-cta .g-arrow, .g-guide i, .g-wheel__dot{ animation:none } }
+
+/* ---------- the nav: on the first screen only "contact" (and the hour); works and about arrive with the name once the picture is gone ---------- */
+:root.g-navafter .nav__links a{ transition:opacity .35s ease, transform .35s ease }
+:root.g-navafter .nav:not([data-tone="dark"]) .nav__links a:not([href="#contact"]){ display:none }
+:root.g-navafter .nav[data-tone="dark"] .nav__links a:not([href="#contact"]){ animation:g-navin .4s ease both }
+@keyframes g-navin{ from{ opacity:0; transform:translateY(-4px) } }
+:root.g-navafter .nav[data-tone="dark"] .g-sky{ display:none }
+
+/* ---------- time of day beside "contact" (?tod=1…3); the old clock button at the bottom goes ---------- */
+:root.g-tod .ld-chip{ display:none !important }
+.g-sky{ position:relative; display:flex; align-items:center; margin-left:.4rem; color:var(--nav, var(--fg)); font:400 .75rem/1 var(--font-mono); letter-spacing:.08em; text-transform:lowercase; transition:color .9s ease }
+.g-sky button{ font:inherit; letter-spacing:inherit; text-transform:inherit; color:inherit; cursor:pointer }
+.g-sky svg{ display:block }
+.g-sky__live{ display:none; width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.7; animation:g-live 2.4s ease-in-out infinite }
+.g-sky.is-auto .g-sky__live{ display:block }
+@keyframes g-live{ 50%{ opacity:.2 } }
+/* 1 · pill + menu */
+.g-sky__btn{ display:inline-flex; align-items:center; gap:.45rem; padding:.5rem .7rem .5rem .6rem; border-radius:999px; border:1px solid color-mix(in oklab, currentColor 30%, transparent); background:rgb(var(--wash) / .45); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) }
+.g-sky__btn:hover, .g-sky__btn[aria-expanded="true"]{ background:rgb(var(--wash) / .7) }
+.g-sky__ic svg{ width:15px; height:15px }
+.g-sky__chev{ width:10px; height:10px; opacity:.7 }
+.g-sky__menu{ position:absolute; right:0; top:calc(100% + .5rem); z-index:5; min-width:11rem; padding:.4rem; border-radius:14px; background:rgb(var(--wash) / .86); border:1px solid color-mix(in oklab, currentColor 18%, transparent); -webkit-backdrop-filter:blur(16px) saturate(1.2); backdrop-filter:blur(16px) saturate(1.2); box-shadow:0 12px 30px -12px rgb(0 0 0 / .3) }
+.g-sky__menu[hidden]{ display:none }
+.g-sky__menu p{ margin:.35rem .5rem .5rem; font-size:.625rem; letter-spacing:.1em; opacity:.7 }
+.g-sky__menu button{ display:block; width:100%; text-align:left; padding:.5rem .55rem; border:0; border-radius:8px; background:none }
+.g-sky__menu button:hover{ background:color-mix(in oklab, currentColor 10%, transparent) }
+.g-sky__menu [aria-checked="true"]{ background:var(--fg); color:var(--paper-inv, var(--cream)) }
+/* 2 · five swatches */
+.g-sky__sw{ display:flex; gap:.3rem; margin-left:.6rem; padding:.3rem; border-radius:999px; border:1px solid color-mix(in oklab, currentColor 26%, transparent); background:rgb(var(--wash) / .35) }
+.g-sw{ width:16px; height:16px; padding:0; border-radius:50%; border:1px solid rgb(255 255 255 / .55); transition:transform .2s ease, box-shadow .2s ease }
+.g-sw:hover{ transform:scale(1.15) }
+.g-sw[aria-pressed="true"]{ box-shadow:0 0 0 2px var(--paper, #fff), 0 0 0 3.5px currentColor }
+.g-sw--dawn{ background:linear-gradient(#4d73a1, #ffc7b3) } .g-sw--day{ background:linear-gradient(#2bb0b0, #4cc7bf) } .g-sw--golden{ background:linear-gradient(#4d99b3, #fccc8a) }
+.g-sw--dusk{ background:linear-gradient(#262b63, #fa8a6b) } .g-sw--night{ background:linear-gradient(#050b21, #122645) }
+/* 3 · the sun path */
+.g-sky__arc{ display:inline-flex; align-items:center; gap:.55rem; padding:.3rem .1rem; border:0; background:none }
+.g-sky__arc svg{ width:40px; height:20px }
+.g-sky__dot{ transition:cx .9s ease, cy .9s ease }
+.g-sky__time{ opacity:.75 }
+
+@media (max-width:759px){
+  .g-sky{ margin-left:.5rem; font-size:.6875rem }
+  .g-sky__btn{ padding:.45rem .55rem } .g-sky__chev{ display:none }
+  .g-sky__sw .g-sw{ width:13px; height:13px } :root.g-tod2 .g-sky > .g-sky__name{ display:none }
+  :root.g-tod3 .g-sky__time{ display:none }
+}
+
+/* ---------- openings (?open=seq1 / seq2), round 2: the sky plays alone, then the words arrive as one group, the name first ----------
+   While the sky plays there are no words, so the shade behind the words is off too (it was what made dawn look milky). */
+html.ld-opening .hero__inner > *, html.ld-opening .nav{ opacity:0; transform:translateY(12px); transition:none }
+html.ld-opening .ld-wash{ opacity:0 }
+.ld-wash{ transition:opacity 1.4s ease }
+html.ld-f .hero__inner > *, html.ld-f .nav{ --d:0s; transition:opacity .9s ease var(--d), transform 1.1s cubic-bezier(.2, .7, .2, 1) var(--d), color .9s ease }
+html.ld-f .hero__inner > .hero__title{ --d:0s } html.ld-f .hero__inner > .ld-role, html.ld-f .hero__inner > .g-kick{ --d:.1s }
+html.ld-f .hero__inner > .hero__lede, html.ld-f .hero__inner > .g-copy, html.ld-f .hero__inner > .g-spec, html.ld-f .hero__inner > .g-line{ --d:.24s }
+html.ld-f .hero__inner > .hero__actions{ --d:.4s } html.ld-f .nav{ --d:.6s }
+/* seq2: at dawn only the name and its role line */
+html.ld-opening.ld-o1 .hero__inner > :is(.hero__title, .ld-role, .g-kick){ opacity:1; transform:none; transition:opacity .9s ease var(--d), transform 1.1s cubic-bezier(.2, .7, .2, 1) var(--d), color .9s ease }
+html.ld-opening.ld-o1 .ld-wash{ opacity:.55 }
+html.ld-opening .ld-poster{ transition:opacity .8s ease }
+
+/* ================= restored 3 Dec (a later edit had cut these four blocks out by mistake) ================= */
+
+/* ---------- a smaller name: only "hrishikesh" changes size, and the type around it is re-set for it ----------
+   Smaller display type wants less negative tracking, a hair more line-height, and tighter spacing to the lines that belong to it;
+   at 80% the bold in the role and hook steps down so the name stays the one heavy thing on the screen. */
+:root.g-ts90 .hero__name{ letter-spacing:-.038em; line-height:.87 }
+:root.g-ts90.ld-fgem .ld-role{ margin-bottom:.75rem }
+:root.g-ts90.ld-fgem .hero__lede{ margin-top:1.6rem }
+:root.g-ts90 .g-kick{ margin-bottom:.9rem }
+:root.g-ts90 .g-copy{ margin-top:1.45rem }
+:root.g-ts90 .g-spec{ margin-top:1.25rem }
+:root.g-ts80 .hero__name{ letter-spacing:-.033em; line-height:.88; margin-left:-.04em }
+:root.g-ts80.ld-fgem .ld-role{ margin-bottom:.65rem }
+:root.g-ts80.ld-fgem .ld-role b, :root.g-ts80.ld-fgem .hero__lede b{ font-weight:600 }
+:root.g-ts80.ld-fgem .hero__lede{ margin-top:1.45rem }
+:root.g-ts80 .g-kick{ margin-bottom:.8rem }
+:root.g-ts80 .g-copy{ margin-top:1.3rem } :root.g-ts80 .g-line{ font-weight:450 }
+:root.g-ts80 .g-spec{ margin-top:1.1rem } :root.g-ts80 .g-spec dd{ font-weight:550 }
+:root.g-ts80 .hero__actions{ margin-top:1.8rem }
+/* ?all=1: everything scales with the name; buttons too */
+:root.g-all .btn{ font-size:calc(.96875rem * var(--g-ta, 1)); padding:calc(.92rem * var(--g-ta, 1)) calc(1.45rem * var(--g-ta, 1)) }
+
+/* ---------- light type on a dark sky (dusk, night) is set a touch lighter: cream on indigo spreads and reads heavier than ink on a pale sky ---------- */
+:root.ld-gem:is([data-sky="dusk"], [data-sky="night"]) .hero__name{ font-weight:730; letter-spacing:-.038em }
+:root.ld-gem.g-ts90:is([data-sky="dusk"], [data-sky="night"]) .hero__name{ letter-spacing:-.034em }
+:root.ld-gem.g-ts80:is([data-sky="dusk"], [data-sky="night"]) .hero__name{ letter-spacing:-.029em }
+:root.ld-gem:is([data-sky="dusk"], [data-sky="night"]) :is(.ld-role b, .hero__lede b){ font-weight:620 }
+:root.ld-gem.g-ts80:is([data-sky="dusk"], [data-sky="night"]) :is(.ld-role b, .hero__lede b){ font-weight:540 }
+:root.ld-gem:is([data-sky="dusk"], [data-sky="night"]) .g-line{ font-weight:440 }
+:root.ld-gem:is([data-sky="dusk"], [data-sky="night"]) .g-spec dd{ font-weight:540 }
+:root.ld-gem:is([data-sky="dusk"], [data-sky="night"]) .btn:not(.btn--light){ font-weight:460 }   /* the solid button is dark ink on cream: it keeps its weight */
+:root.ld-gem:is([data-sky="dusk"], [data-sky="night"]) :is(.ld-role, .hero__lede, .g-cred, .g-line){ letter-spacing:.006em }
+
+/* ---------- the hour control, round 2 (3 and 4 sit left of contact; nothing in the nav changes width) ---------- */
+:root.g-tod3 .g-sky, :root.g-tod4 .g-sky{ margin:0 .35rem 0 0 }
+:root:is(.g-tod3, .g-tod4) .nav[data-tone="dark"] .g-sky{ display:flex; color:inherit }
+.g-sky__arc{ gap:.6rem; padding:.35rem .65rem .35rem .5rem; border-radius:999px; border:1px solid transparent; transition:border-color .2s ease, background-color .2s ease }
+.g-sky__arc:hover{ border-color:color-mix(in oklab, currentColor 28%, transparent); background:rgb(var(--wash) / .35) }
+.g-sky__arc svg{ width:46px; height:24px; overflow:visible }
+.g-sky__body{ transition:transform 1.1s cubic-bezier(.3, .7, .2, 1) }
+.g-sky__moon, .g-sky.is-night .g-sky__sun{ display:none } .g-sky.is-night .g-sky__moon{ display:block }
+.g-sky__sun{ filter:drop-shadow(0 0 2.5px currentColor) }
+.g-sky__txt{ display:inline-flex; align-items:baseline; gap:.5rem }
+:root:is(.g-tod3, .g-tod4) .g-sky__name{ display:inline-block; width:6.6ch; white-space:nowrap; text-align:left; color:var(--nav, var(--fg)) }
+:root:is(.g-tod3, .g-tod4) .g-sky__time{ display:inline-block; width:9.4ch; white-space:nowrap; text-align:left; opacity:.7; font-variant-numeric:tabular-nums }
+:root:is(.g-tod3, .g-tod4) .nav[data-tone="dark"] .g-sky__name{ color:inherit }
+:root.g-tod4 .g-sky{ gap:.6rem }
+:root.g-tod4 .g-sky__name{ text-align:right }
+.g-strip{ position:relative; width:84px; height:6px; border-radius:999px; cursor:ew-resize; touch-action:none;
+  background:linear-gradient(to right, #0b1430 0%, #0b1430 21%, #ffc7b3 27%, #8fd3d0 33%, #4cc7bf 55%, #4cc7bf 66%, #fccc8a 72%, #fa8a6b 77%, #262b63 81%, #0b1430 86%, #0b1430 100%);
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .35), 0 0 0 1px color-mix(in oklab, currentColor 22%, transparent) }
+.g-strip:focus-visible{ outline:2px solid currentColor; outline-offset:3px }
+.g-strip__mark{ position:absolute; top:50%; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border-radius:50%; background:var(--paper, #fff); border:2px solid currentColor; transition:left .5s cubic-bezier(.3, .7, .2, 1) }
+.g-strip:active .g-strip__mark{ transition:none }
+@media (max-width:759px){ :root:is(.g-tod3, .g-tod4) .g-sky__time{ display:none } .g-strip{ width:64px } }
+
+/* ---------- "view my work", round 2 (?cta=5…8) ---------- */
+/* 5 · three works peek out of the button and fan on hover */
+:root.g-cta5 .btn--light{ position:relative; padding-left:3.7rem }
+.g-fan{ position:absolute; left:.75rem; top:50%; width:2.2rem; height:1.45rem; margin-top:-.72rem }
+.g-fan i{ position:absolute; inset:0; border-radius:4px; background:center / cover; box-shadow:0 0 0 1.5px var(--fg), 0 2px 6px rgb(0 0 0 / .3); transition:transform .35s cubic-bezier(.3, .7, .2, 1) }
+.g-fan i:nth-child(1){ transform:rotate(-9deg) translate(-2px, 1px) } .g-fan i:nth-child(2){ transform:rotate(3deg) } .g-fan i:nth-child(3){ transform:rotate(12deg) translate(3px, 1px) }
+:root.g-cta5 .btn--light:hover .g-fan i:nth-child(1){ transform:rotate(-16deg) translate(-7px, -5px) }
+:root.g-cta5 .btn--light:hover .g-fan i:nth-child(2){ transform:rotate(0deg) translate(0, -7px) }
+:root.g-cta5 .btn--light:hover .g-fan i:nth-child(3){ transform:rotate(18deg) translate(8px, -4px) }
+/* 6 · the button names what's below, one at a time */
+.g-roll{ display:inline-grid; text-align:left; line-height:1.15; gap:.18rem }
+.g-roll__w{ display:grid; height:1.1em; overflow:hidden; font:400 .6875rem/1.1 var(--font-mono); letter-spacing:.06em; opacity:.72 }
+.g-roll__w b{ grid-area:1 / 1; font-weight:400; transform:translateY(110%); opacity:0; transition:transform .5s cubic-bezier(.3, .7, .2, 1), opacity .5s ease; white-space:nowrap }
+.g-roll__w b.on{ transform:none; opacity:1 }
+:root.g-cta6 .btn--light{ padding-top:.62rem; padding-bottom:.62rem; min-width:11.5rem; justify-content:space-between }
+/* 7 · the arrow leads, in a ring */
+.g-lead{ display:grid; place-items:center; width:1.75rem; height:1.75rem; margin:-.35rem .15rem -.35rem -.6rem; border-radius:50%; background:color-mix(in oklab, currentColor 16%, transparent); transition:transform .25s ease }
+.g-lead svg{ width:14px; height:14px; display:block }
+:root.g-cta7 .btn--light:hover .g-lead{ transform:translateY(2px) }
+/* 8 · the works peek in at the bottom of the first screen */
+:root.g-peek .hero, :root.g-peek .hero__inner{ min-height:calc(100svh - 4.75rem) }
+:root.g-peek #works{ padding-top:1.6rem }
+
+/* ---------- the hour, fixed version (?tod=5, 3 Dec): a twin of the contact button, in the hero so it scrolls away with the picture ----------
+   Same type, border, radius and height as contact, a fixed 10px gap; the name sits in a fixed width so nothing shifts;
+   sun and moon crossfade; colours change with the painted sky (they follow the sky, not the click), over the same .9s. */
+:root.g-tod5 .ld-chip{ display:none !important }
+.g-sky5{ position:absolute; z-index:40; margin:0; color:var(--nav, var(--fg)); font:400 .75rem/1 var(--font-mono); letter-spacing:.18em; text-transform:lowercase; transition:color .9s ease }
+.g-sky5 button{ font:inherit; letter-spacing:inherit; text-transform:inherit; color:inherit; cursor:pointer }
+.g-sky5__btn{ display:inline-flex; align-items:center; gap:.55rem; padding:0 .8rem 0 .7rem; border-radius:10px; border:1px solid color-mix(in oklab, currentColor 45%, transparent); background:transparent; opacity:.92;
+  transition:border-color .9s ease, background-color .25s ease, opacity .2s ease }
+.g-sky5__btn:hover, .g-sky5.is-open .g-sky5__btn{ opacity:1; background:color-mix(in oklab, currentColor 8%, transparent) }
+.g-sky5__ic{ position:relative; width:14px; height:14px; flex:none }
+.g-sky5__ic svg{ position:absolute; inset:0; width:14px; height:14px; transition:opacity .6s ease, transform .6s cubic-bezier(.3, .7, .2, 1) }
+.g-sky5__ic svg:last-child{ opacity:0; transform:rotate(-30deg) scale(.7) }
+.g-sky5.is-moon .g-sky5__ic svg:first-child{ opacity:0; transform:rotate(30deg) scale(.7) }
+.g-sky5.is-moon .g-sky5__ic svg:last-child{ opacity:1; transform:none }
+.g-sky5__name{ display:inline-block; min-width:4.9em; text-align:left }
+.g-sky5__chev{ width:9px; height:9px; opacity:.7; transition:transform .25s ease }
+.g-sky5.is-open .g-sky5__chev{ transform:rotate(180deg) }
+.g-sky5__menu{ position:absolute; right:0; top:calc(100% + .5rem); min-width:14.5rem; white-space:nowrap; padding:.4rem; border-radius:12px; letter-spacing:.08em;
+  background:rgb(var(--wash) / .9); border:1px solid color-mix(in oklab, currentColor 16%, transparent); -webkit-backdrop-filter:blur(16px) saturate(1.2); backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:0 14px 34px -14px rgb(0 0 0 / .35); transform-origin:top right; animation:g-menu .18s ease-out }
+@keyframes g-menu{ from{ opacity:0; transform:translateY(-4px) scale(.98) } }
+.g-sky5__menu[hidden]{ display:none }
+.g-sky5__menu p{ white-space:normal; margin:.35rem .55rem .55rem; font-size:.625rem; opacity:.7; text-transform:none; letter-spacing:.04em }
+.g-sky5__menu button{ display:flex; align-items:center; gap:.6rem; width:100%; padding:.5rem .55rem; border:0; border-radius:8px; background:none; text-align:left }
+.g-sky5__menu button:hover{ background:color-mix(in oklab, currentColor 10%, transparent) }
+.g-sky5__menu button i{ width:12px; height:12px; border-radius:50%; flex:none; box-shadow:inset 0 0 0 1px rgb(255 255 255 / .4) }
+.g-sky5__menu [aria-checked="true"]{ background:var(--fg); color:var(--paper-inv, var(--cream)) }
+.g-sky5__auto{ margin-top:.25rem; border-top:1px solid color-mix(in oklab, currentColor 14%, transparent) !important; border-radius:0 0 8px 8px !important }
+.g-sky5__auto i{ background:conic-gradient(#050b21 0 25%, #ffc7b3 0 35%, #4cc7bf 0 65%, #fccc8a 0 75%, #262b63 0) }
+.g-sky5__auto .g-sky__time{ margin-left:auto; opacity:.6 }
+@media (max-width:759px){ .g-sky5__btn{ padding:0 .6rem } .g-sky5__name{ min-width:0 } }
+
+/* ---------- the rise opening (?open=rise): words fade up as the page opens; the sky does the rest ---------- */
+html.ld-rise.g-on .hero__inner > *{ animation:ld-up .9s cubic-bezier(.2, .7, .2, 1) both }
+html.ld-rise.g-on .hero__inner > :nth-child(2){ animation-delay:.08s } html.ld-rise.g-on .hero__inner > :nth-child(3){ animation-delay:.16s } html.ld-rise.g-on .hero__inner > :nth-child(4){ animation-delay:.24s }
+html.ld-rise.g-on .nav{ animation:ld-fade .9s ease .3s both }
+@keyframes ld-up{ from{ opacity:0; transform:translateY(10px) } }
+@keyframes ld-fade{ from{ opacity:0 } }
+html.ld-rise #ldc{ transition:opacity 1.1s ease }
+@media (prefers-reduced-motion: reduce){ html.ld-rise .hero__inner > *, html.ld-rise .nav, html.ld-rise .g-sky5{ animation:none } }
+
+/* ---------- option 3 with its problems fixed (?tod=6, 3 Dec): the sun path as a twin of contact, in the hero ---------- */
+:root.g-tod6 .ld-chip{ display:none !important }
+.g-sky6__btn{ gap:.6rem; padding:0 .85rem 0 .7rem }
+.g-sky6__btn svg{ width:38px; height:20px; flex:none; overflow:visible; transform:translateY(-1px) }
+.g-sky6 .g-sky__body{ transition:transform 1.1s cubic-bezier(.3, .7, .2, 1) }
+.g-sky6 .g-sky__moon, .g-sky6.is-night .g-sky__sun{ display:none } .g-sky6.is-night .g-sky__moon{ display:block }
+.g-sky6 .g-sky__sun{ filter:drop-shadow(0 0 2px currentColor) }
+.g-sky6 .g-sky5__name{ min-width:4.9em }
+.g-sky6 .g-sky__time{ display:inline-block; min-width:7.6em; text-align:left; opacity:.65; font-variant-numeric:tabular-nums }
+@media (max-width:759px){ .g-sky6 .g-sky__time{ display:none } .g-sky6__btn svg{ width:30px } }
+
+/* the nav is a full-width fixed strip: its empty part no longer catches clicks meant for the hour control under it (3 Dec, "the time button doesn't work") */
+:root.ld-gem .nav{ pointer-events:none }
+:root.ld-gem .nav :is(a, button){ pointer-events:auto }
+/* the drifting day (?days=cycle): one shade behind the words that suits all four days, so nothing jumps as they blend */
+html[data-days="cycle"][data-sky="day"]{ --wash:240 243 240; --wash-a:.46; --paper:#e4eef0 }
+@media (max-width:759px){ html[data-days="cycle"][data-sky="day"]{ --wash-a:.6 } }
+
+/* option 3, fixed, round 2 (4 Dec): name + chevron, no time on the button; hidden until it has been placed beside contact, then it fades in */
+.g-sky6{ opacity:0; transition:opacity .5s ease, color .9s ease } .g-sky6.is-placed{ opacity:1 }
+.g-sky6__btn svg:first-child{ width:34px; height:18px }
+.g-sky6 .g-sky5__name{ min-width:4.9em }
+.g-sky6 .g-sky__time{ min-width:0; opacity:.6 }
+/* no first-frame layout jump (4 Dec): the words and the nav stay hidden until _land-gem.js has set them out (html.g-on), then come in once */
+html.ld-gem:not(.g-on) :is(#top .hero__inner, .nav){ opacity:0; animation:g-safety 0s 2.5s forwards }
+@keyframes g-safety{ to{ opacity:1 } }
+.g-sky6__btn .g-sky5__chev{ width:9px !important; height:9px !important }
+
+/* ---------- the old time pill and the scroll notifier, as in Hero asset creation f11/hero.html (?tod=7, ?scr=1; 4 Dec) ---------- */
+:root.g-pill .ld-chip{ display:inline-flex !important; align-items:center; gap:.6rem; width:auto !important; height:auto !important; padding:.5rem .95rem .5rem .7rem !important; justify-content:flex-start !important;
+  border-radius:999px; border:1px solid color-mix(in oklab, var(--cream) 40%, transparent); background:rgb(8 30 34 / .30); color:var(--cream);
+  font:500 .75rem/1 var(--font-mono); letter-spacing:.08em; text-transform:lowercase; -webkit-backdrop-filter:none; backdrop-filter:none; transition:background-color .2s ease }
+:root.g-pill .ld-chip:hover, :root.g-pill .ld-chip:focus-visible{ background:rgb(8 30 34 / .5) }
+:root.g-pill .ld-chip svg{ width:18px !important; height:18px !important; flex:none }
+:root.g-pill .ld-chip span{ position:static !important; width:auto !important; height:auto !important; overflow:visible !important; clip-path:none !important; white-space:nowrap }
+:root.g-pill .ld-chip em{ font-style:normal; opacity:.75; margin-left:.35rem }
+:root.g-scr .hero__scroll{ display:inline-flex !important; align-items:center; gap:.75rem; margin-left:auto; color:color-mix(in oklab, var(--cream) 85%, transparent); text-decoration:none;
+  font:500 .75rem/1 var(--font-mono); letter-spacing:.18em; text-transform:lowercase; background:none !important; border:0 !important; padding:0 !important; -webkit-backdrop-filter:none; backdrop-filter:none }
+:root.g-scr .hero__scroll:hover{ color:var(--cream) }
+:root.g-scr .hero__ring{ border-color:color-mix(in oklab, var(--cream) 55%, transparent) }
+:root.g-scr .hero__ring{ animation:g-ring 3.2s ease-in-out 2s infinite }
+@keyframes g-ring{ 0%, 70%, 100%{ transform:none } 80%{ transform:translateY(3px) } 90%{ transform:none } }
+@media (prefers-reduced-motion: reduce){ :root.g-scr .hero__ring{ animation:none } }
+/* by day and golden hour the cream needs a little shade on the grass behind it */
+:root.g-scr:is([data-sky="day"], [data-sky="golden"], [data-sky="dawn"]) .hero__scroll{ text-shadow:0 1px 8px rgb(6 30 20 / .45) }
+
+/* ---------- ?push=css: the scroll push-in on the compositor (4 Dec, his note: scrolling choppy) ---------- */
+:root.ld-pushcss #ldc{ transform-origin:50% 58%; animation:ld-push linear both; animation-timeline:scroll(root); animation-range:0 100vh }
+@keyframes ld-push{ from{ transform:none } to{ transform:scale(1.065) translateY(-1.4%) } }
+@media (prefers-reduced-motion: reduce){ :root.ld-pushcss #ldc{ animation:none } }
+/* the time pill: the older icon-only rule (:root.ld-gem.ld-gem .ld-chip, gap 0) outranked the pill's gap */
+:root.g-pill.g-pill.g-pill .ld-chip{ gap:.6rem; font:400 .75rem/1.6 var(--font-mono); letter-spacing:.04em; text-transform:none }
+:root.g-pill.g-pill.g-pill .ld-chip em{ margin-left:0 }
+
+/* ================= 4 Dec, his three ideas (markup hooks at the end of _land-gem.js) ================= */
+/* ?open=calm: a 2.7 KB blurred copy of the golden scene is the first thing painted; the live painting fades into focus over it */
+/* framed exactly like the painting (cover, centred): the same tiny picture under the hero and, softened, in #top::after above it */
+:root.ld-calm #top{ --g-post:url("data:image/webp;base64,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"); background:#c9d6c2 var(--g-post) center / cover no-repeat }
+@media (max-aspect-ratio: 3/4){ :root.ld-calm #top{ --g-post:url("data:image/webp;base64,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") } }
+:root.ld-calm #top::after{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:var(--g-post) center / cover no-repeat; filter:blur(12px) }
+:root.ld-calm #ldc{ z-index:1; transition:opacity 1.6s cubic-bezier(.4, 0, .2, 1) }
+:root.ld-calm.ld-ready #top::after{ visibility:hidden; transition:visibility 0s 1.8s }
+:root.ld-calm.ld-ready #top{ transition:background-image 0s 1.8s }
+:root.ld-calm1 .g-in{ visibility:hidden }
+:root.ld-calm1.g-words .g-in{ visibility:visible; animation:g-calmin 1.3s cubic-bezier(.2, .7, .2, 1) var(--cd, 0s) backwards }
+/* opacity and movement only (4 Dec, resources): a blur here was repainted on every frame while the page was still loading */
+@keyframes g-calmin{ from{ opacity:0; transform:translateY(16px) } to{ opacity:1; transform:none } }
+@media (prefers-reduced-motion: reduce){ :root.ld-calm1.g-words .g-in{ animation-name:g-calmfade } }
+@keyframes g-calmfade{ from{ opacity:0 } }
+
+/* ?navh=1: no nav over the picture; once the picture has gone (main.js: data-tone="dark") it slides in as frosted glass */
+:root.g-navh:not(.g-navin) .nav{ visibility:hidden; opacity:0; transform:translateY(-100%); transition:opacity .3s ease, transform .4s ease, visibility 0s .4s }
+/* in a little earlier (4 Dec, his note): once the picture is 55% gone; while it is still over the picture it is the dark frosted glass of the old site */
+:root.g-navh.g-navin .nav:not([data-tone="dark"]){ visibility:visible; opacity:1; transform:none; transition:opacity .45s ease, transform .55s cubic-bezier(.2, .7, .2, 1), visibility 0s;
+  color:var(--cream); background-color:rgb(8 36 40 / .30) !important; -webkit-backdrop-filter:blur(16px) saturate(1.1) !important; backdrop-filter:blur(16px) saturate(1.1) !important; border-bottom:1px solid rgb(255 255 255 / .12) }
+:root.g-navh.g-navin .nav:not([data-tone="dark"]) .nav__wordmark{ opacity:1; pointer-events:auto }
+:root.g-navh.g-navin .nav:not([data-tone="dark"]) .nav__links a:not([href="#contact"]){ display:inline-flex }
+:root.g-navh .nav[data-tone="dark"]{ visibility:visible; opacity:1; transform:none; transition:opacity .45s ease, transform .55s cubic-bezier(.2, .7, .2, 1), visibility 0s;
+  background-color:color-mix(in oklab, var(--background) 58%, transparent); -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5);
+  border-bottom:1px solid color-mix(in oklab, var(--foreground) 9%, transparent); box-shadow:0 1px 0 rgb(255 255 255 / .35) inset }
+:root.g-navh.g-navh .nav[data-tone="dark"] .nav__wordmark{ opacity:1; pointer-events:auto }
+
+/* ?par=1: scroll parallax on the compositor (CSS scroll timelines; browsers without them simply scroll) */
+@supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
+  :root.g-par :is(.g-px, #top .hero__foot, #ldc){ animation-duration:auto; animation-timing-function:linear; animation-fill-mode:both; animation-timeline:scroll(root) }
+  :root.g-par #ldc{ animation-name:g-px-pic; animation-range:0 100vh; transform-origin:50% 58% }
+  :root.g-par .g-px--name{ animation-name:g-px-name; animation-range:0 60vh; transform-origin:0 50% }
+  :root.g-par .g-px--role{ animation-name:g-px-role; animation-range:0 18vh }
+  :root.g-par .g-px--lede{ animation-name:g-px-lede; animation-range:0 13vh }
+  :root.g-par .g-px--acts{ animation-name:g-px-acts; animation-range:0 15vh }
+  :root.g-par #top .hero__foot{ animation-name:g-px-foot; animation-range:0 12vh }
+} }
+@keyframes g-px-pic{ to{ transform:translateY(30vh) scale(1.065) } }
+@keyframes g-px-name{ 0%{ transform:none; opacity:1 } 50%{ opacity:.95 } 100%{ transform:translate(4vw, 59vh) scale(.3); opacity:0 } }
+/* the lines around the name dissolve almost where they stand (they drift up a little), so the name never slides through them */
+@keyframes g-px-role{ to{ transform:translateY(12vh); opacity:0 } }
+@keyframes g-px-lede{ to{ transform:translateY(11vh); opacity:0 } }
+@keyframes g-px-acts{ to{ transform:translateY(13vh); opacity:0 } }
+@keyframes g-px-foot{ to{ transform:translateY(12vh); opacity:0 } }
+
+/* ?par=2 (4 Dec, his note: the text parallax is too drastic): the words ride a little slower than the page, all together, and fade late;
+   ?par=3: the words scroll as normal, only the picture lags and zooms */
+@supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
+  :root.g-par.g-par2 .g-px{ animation-name:g-px-soft; animation-range:0 85vh; transform-origin:0 50% }
+  :root.g-par.g-par2 #top .hero__foot{ animation-name:g-px-foot2; animation-range:0 18vh }
+  :root.g-par.g-par3 :is(.g-px, #top .hero__foot){ animation:none }
+} }
+@keyframes g-px-soft{ 0%{ transform:none; opacity:1 } 35%{ opacity:1 } 100%{ transform:translateY(14vh); opacity:0 } }
+@keyframes g-px-foot2{ to{ opacity:0 } }
+
+/* ?post=day (4 Dec, his ask): the calm opening from the day sky (the painting opens at day too, so the blur and the picture match) */
+:root.ld-calm.g-postday #top{ --g-post:url("data:image/webp;base64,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"); background-color:#9fc3d8 }
+@media (max-aspect-ratio: 3/4){ :root.ld-calm.g-postday #top{ --g-post:url("data:image/webp;base64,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") } }
+
+/* the sky switching (html.g-skyx, set for 1.1 s by _land-gem.js): colour, weight and spacing all ease together */
+:root.g-skyx #top :is(.hero__name, .ld-role, .ld-role b, .hero__lede, .hero__lede b, .btn, .g-line, .g-cred, .ld-chip, .hero__scroll, .hero__ring), :root.g-skyx .nav, :root.g-skyx .nav a{
+  transition:color .9s ease, background-color .9s ease, border-color .9s ease, font-weight .9s ease, letter-spacing .9s ease, box-shadow .9s ease !important }
+
+/* the nav scrolling back up (4 Dec, his note: it turned white for a split second and jumped): while it faded out over the picture the
+   old "near the name" wash (cream) took over; now it keeps its dark glass all the way out, and its colours ease when the tone changes */
+:root.g-navh .nav:not([data-tone="dark"]){ color:var(--cream); background-color:rgb(8 36 40 / .30) !important; -webkit-backdrop-filter:blur(16px) saturate(1.1) !important; backdrop-filter:blur(16px) saturate(1.1) !important; border-bottom:1px solid rgb(255 255 255 / .12) }
+:root.g-navh .nav, :root.g-navh.g-navin .nav:is([data-tone="dark"], :not([data-tone="dark"])){ transition:opacity .4s ease, transform .5s cubic-bezier(.2, .7, .2, 1), visibility 0s, background-color .35s ease, color .35s ease, border-color .35s ease }
+:root.g-navh:not(.g-navin) .nav{ transition:opacity .3s ease, transform .4s ease, visibility 0s .4s, background-color .35s ease, color .35s ease }
+
+/* ?post=mid (4 Dec, his ask: between day and golden): the blur is the late afternoon (16.8 h); the painting opens at golden */
+:root.ld-calm.g-postmid #top{ --g-post:url("data:image/webp;base64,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"); background-color:#b7cdc8 }
+@media (max-aspect-ratio: 3/4){ :root.ld-calm.g-postmid #top{ --g-post:url("data:image/webp;base64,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") } }
+/* (4 Dec, round 2 of the scroll-up glitch) the glass swaps at once where the picture's edge passes under the nav (a fade showed a pale
+   half-way state), and works / about no longer replay their slide-in each time the tone flips */
+:root.g-navh .nav, :root.g-navh.g-navin .nav:is([data-tone="dark"], :not([data-tone="dark"])){ transition:opacity .4s ease, transform .5s cubic-bezier(.2, .7, .2, 1), visibility 0s !important }
+:root.g-navh:not(.g-navin) .nav{ transition:opacity .3s ease, transform .4s ease, visibility 0s .4s !important }
+:root.g-navh .nav .nav__links a{ animation:none !important; transition:none !important }
+
+/* site build, performance (4 Dec): nothing over the moving painting blurs what's behind it (a backdrop blur over a canvas is redone every frame);
+   the glass surfaces become plain tints of the sky's own colour. The page waits on golden paper until the painting is in. */
+#top :is(.btn--glass, .g-sky5__menu, .g-sky5__btn, .ld-chip, .hero__scroll), html.nav-near .nav:not([data-tone="dark"]){ -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
+#top .btn--glass{ background:rgb(var(--wash) / .62) }
+#top .g-sky5__menu{ background:rgb(var(--wash) / .97) }
+html.nav-near .nav:not([data-tone="dark"]){ background-color:rgb(var(--wash) / .9) }
+html.ld-rise:not(.ld-ready) .hero{ background:#f8e7c6 }
+#ldc{ transition:opacity 1.2s ease }

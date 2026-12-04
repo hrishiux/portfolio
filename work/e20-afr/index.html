@@ -11,9 +11,7 @@
 <meta property="og:description" content="India changed its petrol. Did its engines notice? A data story by Hrishikesh Nanda.">
 <meta property="og:image" content="https://hrishiux.github.io/portfolio/assets/img/cards/e20-afr-share.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..800&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../../assets/fonts/e20.css?v=20261117a">
 <link rel="stylesheet" href="assets/short.css?v=20261012c">
 <script>
   /* Opens light, like the rest of the portfolio; a saved "dark" from either page wins. */
@@ -299,6 +297,17 @@
 
 </main>
 
+<div class="wrap cs-pager"><nav class="pager" aria-label="More case studies">
+      <a href="../up-alert.html"><small>Previous</small><strong>&larr; Up.alert</strong></a>
+      <a href="../trophee.html"><small>Next case study</small><strong>Trophee &rarr;</strong></a>
+    </nav></div>
+<style>/* the case-study loop, in this page's own colours */
+.cs-pager .pager{ display:grid; gap:1rem; margin:4rem 0 0 } @media (min-width:768px){ .cs-pager .pager{ grid-template-columns:1fr 1fr } }
+.cs-pager .pager a{ display:block; padding:1.4rem 1.5rem; border:1px solid color-mix(in oklab, var(--ink) 18%, transparent); border-radius:14px; color:var(--ink); text-decoration:none; transition:border-color .2s ease, transform .2s ease }
+.cs-pager .pager a:hover{ border-color:var(--ink); transform:translateY(-3px) } .cs-pager .pager a:last-child{ text-align:right }
+.cs-pager small{ display:block; margin-bottom:.4rem; font:400 .75rem/1 "JetBrains Mono", monospace; letter-spacing:.16em; color:var(--muted) }
+.cs-pager strong{ font:700 1.25rem/1.2 Archivo, sans-serif; letter-spacing:-.01em }
+</style>
 <footer class="foot wrap">
   <p>Hrishikesh Nanda · 2026</p>
   <a href="full.html">Full study →</a>
@@ -327,6 +336,6 @@
 </script>
 <script src="assets/short.js?v=20261012d"></script>
 <script src="assets/explore.js?v=20261012e"></script>
-<script src="../../assets/js/console-card.js?v=20261104a" defer></script>
+<script src="../../assets/js/console-card.js?v=20261201a" defer></script>
 </body>
 </html>

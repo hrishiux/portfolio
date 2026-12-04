@@ -1,0 +1,242 @@
+/* Landing page explorations (25 Nov 2026) — preview only. Used by _land.html (see _build/land.js).
+   Every layout takes its colours from the hour of the picture behind it: ink or cream for the words,
+   and a wash in the sky's own colour where a word needs help. */
+html{
+  --ink:#06262c; --on-ink:var(--cream);
+  --fg:var(--ink); --fg-2:color-mix(in oklab, var(--ink) 88%, transparent);
+  --wash:255 255 255; --wash-a:0; --land:6 34 28; --land-a:.74; --paper:#d8efec; --paper-fg:#08272d;
+  --bar:0px;
+}
+html.ld-bar{ --bar:52px }
+html[data-sky="dawn"]{ --wash:255 236 226; --wash-a:.62; --land:24 34 44; --land-a:.78; --paper:#f6e3da; --paper-fg:#2a2030 }
+html[data-sky="day"]{ --wash:196 240 232; --wash-a:.34; --land:4 44 38; --land-a:.8; --paper:#d6efeb; --paper-fg:#06262c }
+html[data-sky="golden"]{ --wash:255 236 196; --wash-a:.5; --land:30 40 18; --land-a:.78; --paper:#f8e7c6; --paper-fg:#2b2412 }
+html[data-sky="dusk"]{ --fg:var(--cream); --fg-2:color-mix(in oklab, var(--cream) 92%, transparent); --wash:30 20 66; --wash-a:.64; --land:22 14 34; --land-a:.82; --paper:#2c2140; --paper-fg:#fdeee2 }
+html[data-sky="night"]{ --fg:var(--cream); --fg-2:color-mix(in oklab, var(--cream) 90%, transparent); --wash:6 12 30; --wash-a:.45; --land:4 10 22; --land-a:.8; --paper:#0d1730; --paper-fg:#eef2fb }
+
+html.only-hero body > :not(main):not(script):not(header):not(.ldb){ display:none !important }
+html.only-hero main > :not(.hero){ display:none !important }
+
+/* ---------- the stage ---------- */
+.hero{ min-height:calc(100svh - var(--bar)); background:var(--paper); transition:background-color 1.2s ease }
+.hero__inner{ min-height:calc(100svh - var(--bar)); padding:6rem var(--edge) 5.5rem; pointer-events:none }
+.hero__inner :is(a, [data-gust]), .ld-chip, .hero__scroll{ pointer-events:auto }
+#ldc{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .6s ease }
+#ldc.ready{ opacity:1 }
+.ld-wash{ position:absolute; inset:0; pointer-events:none; transition:opacity .6s ease }
+html:is([data-l="1"],[data-l="3"],[data-l="4"],[data-l="8"]) .ld-wash::after{ content:""; position:absolute; inset:0 0 auto; height:8.5rem; background:linear-gradient(to bottom, rgb(var(--wash) / calc(var(--wash-a) * .95 + .08)) 0%, rgb(var(--wash) / calc(var(--wash-a) * .7)) 45%, transparent 100%) }
+.hero__foot{ pointer-events:none; align-items:center; bottom:1.35rem }
+.hero :is(.hero__eyebrow, .hero__lede, .hero__name, .ld-role){ text-shadow:none; transition:color .9s ease }
+.hero__name{ color:var(--fg); margin:0 }
+.hero__title{ margin:0; line-height:.9 }
+.hero__lede{ margin:0; font-family:var(--font-display); font-size:1.25rem; line-height:1.5; letter-spacing:-.005em; color:var(--fg-2); text-wrap:pretty }
+.hero__lede b{ font-weight:600; color:var(--fg) }
+.ld-role{ margin:0; font:400 1.125rem/1.45 var(--font-display); letter-spacing:-.005em; color:var(--fg-2); text-wrap:balance }
+.ld-role b{ font-weight:700; color:var(--fg) }
+.ld-role::before{ content:""; display:inline-block; vertical-align:.1em; width:.55rem; height:.55rem; margin-right:.6rem; border-radius:50%; background:var(--meadow); box-shadow:0 0 0 3px color-mix(in oklab, var(--meadow) 28%, transparent) }
+.ld-role [data-gust]{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em; text-decoration-color:color-mix(in oklab, currentColor 35%, transparent) }
+.hero__actions{ margin:0 }
+/* buttons follow the hour as well */
+.hero .btn{ padding:.95rem 1.45rem; font-size:1rem; transition:background-color .6s ease, color .6s ease, border-color .6s ease, transform .2s ease }
+.hero .btn--light{ background:var(--fg); color:var(--paper-inv, var(--cream)); border-color:var(--fg) }
+.hero .btn--light:hover{ background:color-mix(in oklab, var(--fg) 86%, #fff) }
+.hero .btn--glass{ color:var(--fg); background:color-mix(in oklab, var(--fg) 7%, transparent); border-color:color-mix(in oklab, var(--fg) 55%, transparent) }
+.hero .btn--glass:hover{ background:color-mix(in oklab, var(--fg) 15%, transparent); border-color:var(--fg) }
+html:is([data-sky="dusk"],[data-sky="night"]){ --paper-inv:#141a2c }
+.hero :is(.btn, .ld-chip, .hero__scroll):focus-visible{ outline:3px solid var(--fg); outline-offset:3px }
+.ld-chip{
+  display:inline-flex; align-items:center; gap:.5rem; padding:.45rem .85rem .45rem .6rem; border-radius:999px; cursor:pointer;
+  border:1px solid color-mix(in oklab, currentColor 35%, transparent); background:color-mix(in oklab, var(--foot-bg, transparent) 60%, transparent); color:var(--foot, var(--fg));
+  font:500 .875rem/1 var(--font-display); font-variant-numeric:tabular-nums; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)
+}
+.ld-chip svg{ width:18px; height:18px }
+.hero__scroll{ color:var(--foot, var(--fg)); font:500 .875rem/1 var(--font-display); letter-spacing:0; text-transform:none }
+.hero__ring{ border-color:color-mix(in oklab, currentColor 55%, transparent) }
+/* nav in the hour's ink while it is over the hero */
+.nav:not([data-tone="dark"]){ color:var(--nav, var(--fg)) }
+html.nav-near .nav:not([data-tone="dark"]){ background-color:color-mix(in oklab, rgb(var(--wash)) 38%, transparent); border-bottom-color:color-mix(in oklab, var(--nav, var(--fg)) 14%, transparent) }
+.nav__links a{ opacity:.92 }
+.ld-err .hero::before{ content:"The picture could not be loaded. Open this page from the folder, or from the desk’s server."; position:absolute; inset:auto 0 45% 0; text-align:center; font:500 1rem/1.4 var(--font-display); color:var(--paper-fg) }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+
+/* ---------- L1 · the name on the horizon ---------- */
+html[data-l="1"] .hero__inner{ justify-content:flex-end; padding-bottom:6.25rem }
+html[data-l="1"] .ld-wash{ background:linear-gradient(to top, rgb(var(--land) / var(--land-a)) 0%, rgb(var(--land) / calc(var(--land-a) * .92)) 22%, rgb(var(--land) / calc(var(--land-a) * .72)) 29%, transparent 42%) }
+html[data-l="1"] .ld-row{ display:flex; align-items:flex-end; justify-content:space-between; gap:2rem 4rem }
+html[data-l="1"]{ --foot:var(--cream) }
+html[data-l="1"] .hero__inner{ --fg:var(--cream); --fg-2:color-mix(in oklab, var(--cream) 94%, transparent) }
+html[data-l="1"] .hero__inner .btn--light{ --paper-inv:#06262c }
+html[data-l="1"] .ld-row > div:first-child{ max-width:38rem; display:grid; gap:.6rem }
+html[data-l="1"] .ld-row .hero__actions{ flex:none }
+
+/* ---------- L2 · open sky ---------- */
+html[data-l="2"] .hero__inner{ justify-content:flex-start; align-items:center; text-align:center; padding-top:clamp(6.25rem, 14svh, 9rem) }
+html[data-l="2"] .hero__name{ font-size:clamp(3.4rem, 11.2vw, 9.25rem) }
+html[data-l="2"] .ld-role{ margin-top:1.15rem; font-size:1.25rem }
+html[data-l="2"] .hero__lede{ margin-top:.85rem; max-width:43rem; text-wrap:balance }
+html[data-l="2"] .hero__actions{ margin-top:1.75rem; justify-content:center }
+html[data-l="2"] .ld-wash{ background:linear-gradient(to bottom, rgb(var(--wash) / calc(var(--wash-a) * .9)) 0%, rgb(var(--wash) / calc(var(--wash-a) * .85)) 42%, transparent 66%) }
+
+/* ---------- L3 · the sky is the page (closest to today) ---------- */
+html[data-l="3"] .hero__inner{ justify-content:flex-start; padding-top:clamp(6.5rem, 17svh, 10rem) }
+html[data-l="3"] .hero__name{ font-size:clamp(3.2rem, 9.2vw, 7.75rem) }
+html[data-l="3"] .ld-role{ margin-top:1.1rem; max-width:36rem }
+html[data-l="3"] .hero__lede{ margin-top:1.5rem; max-width:33rem }
+html[data-l="3"] .hero__actions{ margin-top:1.9rem }
+html[data-l="3"] .ld-wash{ background:radial-gradient(75% 85% at 18% 44%, rgb(var(--wash) / var(--wash-a)) 0%, rgb(var(--wash) / calc(var(--wash-a) * .8)) 45%, transparent 100%) }
+
+/* ---------- L4 · low and wide ---------- */
+html[data-l="4"] .hero__inner{ justify-content:flex-end; padding-bottom:5.75rem; --fg:var(--cream); --fg-2:color-mix(in oklab, var(--cream) 94%, transparent) }
+html[data-l="4"] .hero__inner .btn--light{ --paper-inv:#06262c }
+html[data-l="4"]{ --foot:var(--cream) }
+html[data-l="4"] .ld-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(19rem, 23.5rem); gap:3rem; align-items:end }
+html[data-l="4"] .hero__name{ font-size:clamp(3.2rem, 9.1vw, 8.1rem); line-height:.8; margin-left:-.04em }
+html[data-l="4"] .ld-role{ margin-bottom:1.4rem }
+html[data-l="4"] .hero__lede{ font-size:1.125rem; line-height:1.5 }
+html[data-l="4"] .hero__actions{ margin-top:1.4rem }
+html[data-l="4"] .ld-wash{ background:linear-gradient(to top, rgb(var(--land) / calc(var(--land-a) + .1)) 0%, rgb(var(--land) / calc(var(--land-a) + .04)) 20%, rgb(var(--land) / calc(var(--land-a) * .84)) 29%, rgb(var(--land) / calc(var(--land-a) * .3)) 36%, transparent 43%) }
+
+/* ---------- L5 · the window ---------- */
+html[data-l="5"]{ --fg:var(--paper-fg); --fg-2:color-mix(in oklab, var(--paper-fg) 90%, transparent); --foot:var(--paper-fg) }
+html[data-l="5"] .ld-pic{ position:absolute; top:5.5rem; bottom:1.5rem; right:var(--edge); width:min(calc((100% - 2 * var(--edge)) * .56), 46rem); border-radius:22px; overflow:hidden; background:rgb(var(--land) / .4) }
+html[data-l="5"] .hero__inner{ padding:5.5rem var(--edge) 5.75rem; justify-content:center }
+html[data-l="5"] .ld-col{ width:min(calc((100% ) * .40), 30rem); display:grid; justify-items:start }
+html[data-l="5"] .hero__name{ font-size:clamp(3.2rem, 6.3vw, 5.6rem); margin-left:-.03em }
+html[data-l="5"] .ld-role{ margin-top:1.1rem }
+html[data-l="5"] .hero__lede{ margin-top:1.4rem }
+html[data-l="5"] .hero__actions{ margin-top:1.9rem }
+html[data-l="5"] .hero__foot{ justify-content:flex-start; gap:1.25rem }
+
+/* ---------- L6 · film frame ---------- */
+html[data-l="6"]{ --fg:var(--cream); --fg-2:color-mix(in oklab, var(--cream) 86%, transparent); --foot:var(--cream); --film:#0b1214 }
+html[data-l="6"][data-sky="dawn"]{ --film:#1c1620 } html[data-l="6"][data-sky="day"]{ --film:#062226 } html[data-l="6"][data-sky="golden"]{ --film:#20190c } html[data-l="6"][data-sky="dusk"]{ --film:#1a1026 } html[data-l="6"][data-sky="night"]{ --film:#070c18 }
+html[data-l="6"] .hero{ background:var(--film); display:grid; grid-template-rows:4.75rem minmax(0,1fr) auto; height:calc(100svh - var(--bar)); min-height:39rem }
+html[data-l="6"] .ld-pic{ position:relative; grid-row:2 }
+html[data-l="6"] .hero__inner{ grid-row:3; min-height:0; padding:1.9rem var(--edge) 1.6rem; --paper-inv:#0b1214 }
+html[data-l="6"] .ld-row{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:1.25rem 3.25rem; align-items:center }
+html[data-l="6"] .hero__name{ font-size:clamp(2.75rem, 5.4vw, 4.75rem) }
+html[data-l="6"] .hero__lede{ font-size:1rem; line-height:1.5; max-width:31rem }
+html[data-l="6"] .ld-role{ font-size:1rem; margin-top:.55rem }
+html[data-l="6"] .hero__actions{ flex-direction:column; align-items:stretch; gap:.6rem }
+html[data-l="6"] .hero__actions .btn{ justify-content:center; padding-block:.8rem }
+html[data-l="6"] .hero__foot{ bottom:auto; top:calc(4.75rem + 1rem); display:none }
+html[data-l="6"] .ld-chip{ position:absolute; right:var(--edge); bottom:1rem; z-index:3; --foot-bg:var(--film) }
+
+/* ---------- L7 · headlights ---------- */
+html[data-l="7"]{ --fg:var(--cream); --fg-2:color-mix(in oklab, var(--cream) 92%, transparent); --foot:var(--cream); --lit:0; --flash:0 }
+html[data-l="7"] .hero__inner{ justify-content:flex-end; padding-bottom:6.5rem }
+html[data-l="7"] .hero__name{
+  font-size:clamp(3.2rem, 11vw, 9.5rem); line-height:.92; padding:.04em .08em .12em 0; width:fit-content; margin-left:-.04em;
+  color:transparent; -webkit-background-clip:text; background-clip:text;
+  background-image:linear-gradient(96deg, rgb(150 166 206) 0%, rgb(206 204 206) 42%, rgb(255 238 196) 100%);
+  transition:filter .12s linear;
+  filter:brightness(calc(.62 + .38 * var(--on, 0) + .28 * var(--flash)))
+}
+html[data-l="7"].ld-lit{ --on:1 }
+html[data-l="7"] .ld-under{ display:grid; grid-template-columns:minmax(0,37rem) auto; justify-content:space-between; align-items:end; gap:1.5rem 3rem; margin-top:.9rem }
+html[data-l="7"] .hero__lede{ margin-top:.5rem; font-size:1.125rem }
+html[data-l="7"] .ld-wash{ background:linear-gradient(to top, rgb(4 9 20 / .86) 0%, rgb(4 9 20 / .62) 22%, transparent 46%) }
+
+/* ---------- L8 · the work in view ---------- */
+html[data-l="8"] .hero__inner{ justify-content:space-between; padding-top:clamp(6rem, 14svh, 8rem); padding-bottom:4.75rem; gap:1.5rem }
+html[data-l="8"] .hero__name{ font-size:clamp(3rem, 7.4vw, 6.25rem) }
+html[data-l="8"] .ld-role{ margin-top:.9rem }
+html[data-l="8"] .hero__lede{ margin-top:1rem; max-width:34rem; font-size:1.1875rem ; text-wrap:balance }
+html[data-l="8"] .ld-wash{ background:linear-gradient(to top, rgb(var(--land) / calc(var(--land-a) + .08)) 0%, rgb(var(--land) / var(--land-a)) 14%, rgb(var(--land) / calc(var(--land-a) * .4)) 27%, transparent 38%), radial-gradient(70% 75% at 18% 34%, rgb(var(--wash) / var(--wash-a)) 0%, rgb(var(--wash) / calc(var(--wash-a) * .8)) 45%, transparent 100%) }
+html[data-l="8"]{ --foot:var(--cream) }
+.ld-works{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1.1rem }
+.ld-works a{ display:block; text-decoration:none; color:var(--cream) }
+.ld-works img{ width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; border-radius:10px; background:#fff; transition:transform .25s ease }
+.ld-works a:hover img, .ld-works a:focus-visible img{ transform:translateY(-6px) }
+.ld-works a:focus-visible{ outline:3px solid var(--cream); outline-offset:4px; border-radius:10px }
+.ld-works b{ display:block; margin-top:.6rem; font:600 1.0625rem/1.2 var(--font-display); letter-spacing:-.01em }
+.ld-works span{ display:block; margin-top:.15rem; font:400 .875rem/1.35 var(--font-display); color:color-mix(in oklab, var(--cream) 86%, transparent) }
+
+/* ---------- tablets and phones ---------- */
+@media (max-width:1023px){
+  html[data-l="4"] .ld-row, html[data-l="7"] .ld-under, html[data-l="6"] .ld-row{ grid-template-columns:minmax(0,1fr); gap:1.1rem }
+  html[data-l="1"] .ld-row{ flex-direction:column; align-items:flex-start; gap:1.25rem }
+  html[data-l="4"] .hero__lede{ max-width:36rem }
+  html[data-l="6"] .ld-row > *{ justify-self:start }
+}
+@media (max-width:759px){
+  .hero__lede{ font-size:1.0625rem }
+  .ld-role{ font-size:1rem }
+  .hero .btn{ padding:.9rem 1.15rem; font-size:.9375rem }
+  html[data-l="1"] .hero__inner{ padding-bottom:5rem }
+  html[data-l="1"] .ld-wash{ background:linear-gradient(to top, rgb(var(--land) / calc(var(--land-a) + .12)) 0%, rgb(var(--land) / calc(var(--land-a) + .06)) 30%, rgb(var(--land) / calc(var(--land-a) * .6)) 38%, transparent 45%) }
+  html[data-l="2"] .hero__inner{ padding-top:6rem }
+  html[data-l="2"] .ld-role{ font-size:1rem; margin-top:.8rem; max-width:19rem }
+  html[data-l="3"] .hero__inner{ padding-top:6rem }
+  html[data-l="3"] .ld-wash, html[data-l="8"] .ld-wash{ background:linear-gradient(to top, rgb(var(--land) / calc(var(--land-a) * .9)) 0%, transparent 34%), linear-gradient(to bottom, rgb(var(--wash) / var(--wash-a)) 0%, rgb(var(--wash) / calc(var(--wash-a) * .8)) 42%, transparent 62%) }
+  html[data-l="4"] .hero__inner, html[data-l="7"] .hero__inner{ padding-bottom:5rem }
+  html[data-l="4"] .ld-wash, html[data-l="7"] .ld-wash{ background:linear-gradient(to top, rgb(var(--land) / .94) 0%, rgb(var(--land) / .88) 34%, rgb(var(--land) / .72) 43%, rgb(var(--land) / .22) 50%, transparent 56%) }
+  html[data-l="5"] .ld-pic{ position:relative; inset:auto; width:calc(100% - 2 * var(--edge)); height:42svh; margin:0 var(--edge) }
+  html[data-l="5"] .hero{ display:flex; flex-direction:column; padding:5rem 0 5rem }
+  html[data-l="5"] .hero__inner{ order:2; min-height:0; padding:1.5rem var(--edge) 0 }
+  html[data-l="5"] .ld-col{ width:100% }
+  html[data-l="5"] .hero__name{ font-size:clamp(3rem, 15vw, 4.5rem) }
+  html[data-l="6"] .hero{ height:auto; min-height:calc(100svh - var(--bar)); grid-template-rows:4.25rem minmax(38svh,1fr) auto }
+  html[data-l="8"] .hero__inner{ padding-top:6.75rem }
+  html[data-l="6"] .hero__actions{ flex-direction:row }
+  .ld-works{ grid-template-columns:repeat(5, 44vw); overflow-x:auto; margin-inline:calc(var(--edge) * -1); padding:8px var(--edge) 4px; scrollbar-width:none; pointer-events:auto }
+  .ld-works::-webkit-scrollbar{ display:none }
+}
+
+/* ---------- review bar (preview only) ---------- */
+.ldb{ position:fixed; z-index:90; left:0; right:0; bottom:0; height:52px; display:flex; align-items:center; gap:14px; padding:0 14px; overflow-x:auto; background:#12181a; color:#eef3f2; font:500 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; border-top:1px solid rgb(255 255 255 / .14) }
+.ldb a, .ldb button, .ldb select{ font:inherit; color:inherit; background:rgb(255 255 255 / .08); border:0; border-radius:8px; padding:9px 11px; text-decoration:none; cursor:pointer; flex:none; white-space:nowrap }
+.ldb select option{ color:#111 }
+.ldb__g{ display:flex; gap:4px; flex:none } .ldb label{ display:flex; align-items:center; gap:8px; flex:none; color:#b7c3c2 } .ldb label select{ color:#fff }
+.ldb :is(a, button):hover{ background:rgb(255 255 255 / .18) }
+.ldb [aria-current="page"], .ldb [aria-pressed="true"]{ background:#eef3f2; color:#10201f }
+.ldb__home{ background:none !important; text-decoration:underline !important; text-underline-offset:3px }
+
+/* words that land on the grass get a little of the hour's own light behind them */
+html:is([data-l="2"],[data-l="3"]) :is(.ld-chip, .hero__scroll){ background:rgb(var(--wash) / .5); border:1px solid color-mix(in oklab, var(--fg) 28%, transparent); border-radius:999px; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px) }
+html:is([data-l="2"],[data-l="3"]) .hero__scroll{ padding:.3rem .3rem .3rem .9rem; gap:.55rem }
+html:is([data-l="2"],[data-l="3"]) .hero__ring{ width:1.6rem; height:1.6rem }
+html[data-l="2"] .hero .btn--glass{ background:rgb(var(--wash) / .42) }
+.ld-poster{ position:absolute; inset:0; background:center / cover no-repeat }
+.ldb__s{ width:130px; font:inherit; color:#fff; background:rgb(255 255 255 / .08); border:1px solid transparent; border-radius:8px; padding:8px 10px }
+.ldb__s::placeholder{ color:#b7c3c2 } .ldb__s:focus{ outline:2px solid #8fd8cf }
+.ldb__g[hidden]{ display:none }
+
+/* ================= F1 · L3, polished (2 Dec) =================
+   one name on the first screen (the nav wordmark waits until the hero is behind you); the scroll cue and the
+   time label go (the sun or moon stays as a small button that changes the hour); spacing in clear steps:
+   name and role tight together, then a breath, the hook, then the buttons. */
+html.ld-f1 .nav__wordmark{ transition:opacity .35s ease }
+html.ld-f1 .nav:not([data-tone="dark"]) .nav__wordmark{ opacity:0; pointer-events:none }
+html.ld-f1 .hero__scroll{ display:none }
+html.ld-f1 .ld-chip{ width:2.5rem; height:2.5rem; padding:0; justify-content:center; gap:0 }
+html.ld-f1 .ld-chip span{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+html.ld-f1 .ld-chip svg{ width:18px; height:18px }
+html.ld-f1 .ld-role [data-gust]{ text-decoration:none }
+html.ld-f1 .hero__inner{ padding-top:clamp(7.5rem, 22svh, 12.5rem) }
+html.ld-f1 .hero__name{ font-size:clamp(3.6rem, 9.6vw, 8.6rem); letter-spacing:-.04em; line-height:.86; margin-left:-.05em }
+html.ld-f1 .ld-role{ margin-top:1.05rem; font-size:1.125rem }
+html.ld-f1 .hero__lede{ margin-top:1.9rem; max-width:34.5rem; text-wrap:balance; font-size:1.1875rem; line-height:1.5 }
+html.ld-f1 .hero__lede b{ display:block; margin-bottom:.15rem; font-size:1.3125rem; letter-spacing:-.01em }
+html.ld-f1 .hero__actions{ margin-top:2.2rem }
+@media (max-width:759px){
+  html.ld-f1 .hero__inner{ padding-top:6.5rem }
+  html.ld-f1 .hero__name{ font-size:17.4vw }
+  html.ld-f1 .ld-role{ font-size:1rem; margin-top:.8rem }
+  html.ld-f1 .hero__lede{ font-size:1.0625rem; margin-top:1.4rem }
+  html.ld-f1 .hero__lede b{ font-size:1.1875rem }
+  html.ld-f1 .hero__actions{ margin-top:1.7rem }
+}
+
+/* New days (3 Dec 2026, ?day=1…6, set on <html> by the head script): the shade behind the words takes each new sky's own colour */
+html[data-sky="day"][data-day="1"]{ --wash:226 238 250; --wash-a:.44; --paper:#cfe3f3 }
+html[data-sky="day"][data-day="2"]{ --wash:250 244 232; --wash-a:.42; --paper:#eef0ea }
+html[data-sky="day"][data-day="3"]{ --wash:206 226 250; --wash-a:.46; --paper:#bfd8f2 }
+html[data-sky="day"][data-day="4"]{ --wash:250 250 244; --wash-a:.40; --paper:#f1f3ee }
+html[data-sky="day"][data-day="5"]{ --wash:214 242 236; --wash-a:.36; --paper:#d4eeea }
+html[data-sky="day"][data-day="6"]{ --wash:230 236 240; --wash-a:.52; --paper:#d5dde2 }
+html[data-sky="day"][data-day="3"] .ld-wash::after{ background:linear-gradient(to bottom, rgb(var(--wash) / .74) 0%, rgb(var(--wash) / .44) 50%, transparent 100%) }
+@media (max-width:759px){
+  html[data-sky="day"][data-day="1"]{ --wash-a:.58 } html[data-sky="day"][data-day="3"]{ --wash-a:.7 }
+  html[data-sky="day"][data-day="5"]{ --wash-a:.48 } html[data-sky="day"][data-day="6"]{ --wash-a:.6 }
+}

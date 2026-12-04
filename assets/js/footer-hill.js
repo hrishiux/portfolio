@@ -371,5 +371,5 @@
   window.__footHill = { fit: fit, ridge: ridge, onResize: onResize, foot: foot };
 
 
-  painted({ wind: true });
+  painted({ wind: true, phase: document.documentElement.classList.contains('th-dusk') || document.documentElement.classList.contains('th-dusk-light') ? 'dusk' : undefined });   // dusk only on the dusk site-colour test (_theme-dusk.css); the live pages never carry those classes
 })();
