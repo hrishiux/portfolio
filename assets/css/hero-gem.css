@@ -404,6 +404,46 @@ html.ld-gem:not(.g-on) :is(#top .hero__inner, .nav){ opacity:0; animation:g-safe
 :root.g-navh:not(.g-navin) .nav{ transition:opacity .3s ease, transform .4s ease, visibility 0s .4s !important }
 :root.g-navh .nav .nav__links a{ animation:none !important; transition:none !important }
 
+/* ================= ?type=2 (4 Dec, his note: white↔black text moved at the switch; hierarchy in white; maybe smaller overall) =================
+   One set of shapes for every sky: the same sizes, weights, spacing and line breaks at dawn, day, golden, dusk and night, so nothing
+   moves when the sky changes; only colour changes. Light-on-dark reads heavier, so on dusk and night the secondary lines step further
+   back in colour (not weight), which keeps the name clearly first. A little smaller throughout, with a clearer ladder:
+   name → hook → body → role line, and the buttons as one quiet row. */
+:root.ld-gem.g-type2{ --t-1:var(--fg); --t-2:color-mix(in oklab, var(--fg) 82%, transparent); --t-3:color-mix(in oklab, var(--fg) 74%, transparent) }
+:root.ld-gem.g-type2:is([data-sky="dusk"], [data-sky="night"]){ --t-2:color-mix(in oklab, var(--fg) 74%, transparent); --t-3:color-mix(in oklab, var(--fg) 62%, transparent) }
+:root.ld-gem.g-type2.g-type2 .hero__name, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .hero__name{
+  font-size:clamp(3.1rem, 7.6vw, 6.9rem); font-weight:800; letter-spacing:-.04em; line-height:.88; margin-left:-.045em; color:var(--t-1) }
+:root.ld-gem.g-type2.g-type2 .ld-role, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .ld-role{
+  margin:0 0 .8rem; max-width:34rem; font-size:.875rem; font-weight:400; line-height:1.45; letter-spacing:0; color:var(--t-3) }
+:root.ld-gem.g-type2.g-type2 .ld-role b, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .ld-role b{ font-weight:600; letter-spacing:0; color:var(--t-2) }
+:root.ld-gem.g-type2.g-type2 .hero__lede, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .hero__lede{
+  margin-top:1.5rem; max-width:29rem; font-size:1rem; font-weight:400; line-height:1.55; letter-spacing:0; color:var(--t-2) }
+:root.ld-gem.g-type2.g-type2 .hero__lede b, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .hero__lede b{
+  margin-bottom:.3rem; font-size:1.125rem; font-weight:600; letter-spacing:-.01em; color:var(--t-1) }
+:root.ld-gem.g-type2.g-type2 .hero__actions{ margin-top:1.75rem; gap:.6rem }
+:root.ld-gem.g-type2.g-type2 .btn, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .btn:not(.btn--light){
+  padding:.8rem 1.25rem; font-size:.9375rem; font-weight:500; letter-spacing:-.005em }
+:root.ld-gem.g-type2.g-type2 .ld-role, :root.ld-gem.g-type2.g-type2 .hero__lede, :root.ld-gem.g-type2.g-type2 .hero__name{ text-shadow:none }
+@media (max-width:759px){
+  :root.ld-gem.g-type2.g-type2 .hero__name, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .hero__name{ font-size:14.6vw }
+  :root.ld-gem.g-type2.g-type2 .ld-role, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .ld-role{ font-size:.8125rem; margin-bottom:.6rem }
+  :root.ld-gem.g-type2.g-type2 .hero__lede, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .hero__lede{ margin-top:1.25rem; font-size:.9375rem }
+  :root.ld-gem.g-type2.g-type2 .hero__lede b, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .hero__lede b{ font-size:1.0625rem }
+  :root.ld-gem.g-type2.g-type2 .hero__actions{ margin-top:1.4rem }
+  :root.ld-gem.g-type2.g-type2 .btn, :root.ld-gem.g-type2.g-type2:is([data-sky="dusk"], [data-sky="night"]) .btn:not(.btn--light){ padding:.75rem 1.1rem; font-size:.875rem }
+}
+
+/* ================= ?type=3 (4 Dec, his pick for now): type 1's sizes, with type 2's fix =================
+   The daytime weights and spacing hold at every hour (nothing changes width at the switch); at dusk and night the hierarchy is kept
+   by colour: the role line and the body step back, the name and the hook stay full cream */
+:root.ld-gem.g-type3.g-type3:is([data-sky="dusk"], [data-sky="night"]) .hero__name{ font-weight:800; letter-spacing:-.042em }
+:root.ld-gem.g-type3.g-type3:is([data-sky="dusk"], [data-sky="night"]) :is(.ld-role b, .hero__lede b){ font-weight:700 }
+:root.ld-gem.g-type3.g-type3:is([data-sky="dusk"], [data-sky="night"]) .btn:not(.btn--light){ font-weight:500 }
+:root.ld-gem.g-type3.g-type3:is([data-sky="dusk"], [data-sky="night"]) .ld-role{ letter-spacing:.005em; color:color-mix(in oklab, var(--fg) 64%, transparent) }
+:root.ld-gem.g-type3.g-type3:is([data-sky="dusk"], [data-sky="night"]) .ld-role b{ color:color-mix(in oklab, var(--fg) 80%, transparent) }
+:root.ld-gem.g-type3.g-type3:is([data-sky="dusk"], [data-sky="night"]) .hero__lede{ letter-spacing:-.005em; color:color-mix(in oklab, var(--fg) 76%, transparent) }
+:root.ld-gem.g-type3.g-type3:is([data-sky="dusk"], [data-sky="night"]) .hero__lede b{ color:var(--fg) }
+
 /* site build, performance (4 Dec): nothing over the moving painting blurs what's behind it (a backdrop blur over a canvas is redone every frame);
    the glass surfaces become plain tints of the sky's own colour. The page waits on golden paper until the painting is in. */
 #top :is(.btn--glass, .g-sky5__menu, .g-sky5__btn, .ld-chip, .hero__scroll), html.nav-near .nav:not([data-tone="dark"]){ -webkit-backdrop-filter:none !important; backdrop-filter:none !important }

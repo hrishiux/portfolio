@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>/* this site's landing: F1-gem at full size, golden by default with the rise opening once per visit, the hour beside contact (option 3, fixed), "view my work" with a down arrow; any of these can still be changed in the address */
-window.LDQ = function () { var p = new URLSearchParams(location.search), D = { f: 'gem', ts: '100', open: 'calm', tod: '7', scr: '1', push: 'css', navh: '1', par: '2', cycle: '3', post: 'mid', cta: '1', bar: '0', days: 'cycle' }; for (var k in D) { if (!p.has(k)) { p.set(k, D[k]); } } return p; };</script>
+window.LDQ = function () { var p = new URLSearchParams(location.search), D = { f: 'gem', ts: '100', open: 'calm', tod: '7', scr: '1', push: 'css', navh: '1', par: '2', cycle: '3', post: 'mid', type: '3', cta: '1', bar: '0', days: 'cycle' }; for (var k in D) { if (!p.has(k)) { p.set(k, D[k]); } } return p; };</script>
 <script>(function () { var q = LDQ(), F = {"1":3,"gem":3,"gemb":3,"gemc":3}, fN = F[q.get('f')] ? q.get('f') : '1', l = F[fN], de = document.documentElement; de.className += ' ld-f ld-f' + fN + (/^gem/.test(fN) ? ' ld-f1 ld-gem' : ''); de.setAttribute('data-l', l >= 1 && l <= 8 ? l : 1);
   if (q.get('only') === 'hero') { de.classList.add('only-hero'); } if (q.get('bar') !== '0') { de.classList.add('ld-bar'); }
   var h = q.has('h') ? +q.get('h') : +de.getAttribute('data-l') === 7 ? 20.6 : new Date().getHours() + new Date().getMinutes() / 60; if (!q.has('h') && q.get('open') === 'golden') { h = 17.6; } if (q.get('open') === 'calm') { de.classList.add('ld-calm'); if (/^(day|mid)$/.test(q.get('post') || '')) { de.classList.add('g-post' + q.get('post')); } if (!q.has('h')) { h = 17.6; } var sc = false; try { sc = sessionStorage.getItem('ld-calm') === '1'; } catch (e) {} if (!sc && !q.has('t')) { de.classList.add('ld-calm1'); } } if (q.get('open') === 'rise') { de.classList.add('ld-rise'); if (!q.has('h')) { var sr = false; try { sr = sessionStorage.getItem('ld-rise') === '1'; } catch (e) {} h = 17.6; } } if (!q.has('h') && !q.has('t') && /^seq[12]$/.test(q.get('open') || '')) { h = 22; } if (/^dusk(-light)?$/.test(q.get('theme') || '')) { if (!q.has('h')) { h = 18.8; } de.classList.add('th', 'th-' + q.get('theme')); } if (!q.has('t') && !q.has('h') && /^seq[12]$/.test(q.get('open') || '')) { de.classList.add('ld-opening', 'ld-' + q.get('open')); } if (/^[1-6]$/.test(q.get('day') || '')) { de.setAttribute('data-day', q.get('day')); } de.setAttribute('data-sky', h >= 19.35 || h < 5.3 ? 'night' : h < 7.1 ? 'dawn' : h < 16.7 ? 'day' : h < 18.2 ? 'golden' : 'dusk'); })();</script>
@@ -29,10 +29,10 @@ window.LDQ = function () { var p = new URLSearchParams(location.search), D = { f
 <link rel="preload" as="script" href="assets/hero/frog/kit.js">
 <link rel="preload" as="script" href="assets/hero/frog/painting.js">
 <link rel="stylesheet" href="assets/css/style.css?v=20261115d">
-<link rel="stylesheet" href="assets/css/hero-land.css?v=mx89e7oc">
-<link rel="stylesheet" href="assets/css/hero-f1.css?v=mx89e7oc">
-<link rel="stylesheet" href="assets/css/hero-gem.css?v=mx89e7oc">
-<link rel="stylesheet" href="assets/css/footer-paint.css?v=mx89e7oc">
+<link rel="stylesheet" href="assets/css/hero-land.css?v=mx8a301k">
+<link rel="stylesheet" href="assets/css/hero-f1.css?v=mx8a301k">
+<link rel="stylesheet" href="assets/css/hero-gem.css?v=mx8a301k">
+<link rel="stylesheet" href="assets/css/footer-paint.css?v=mx8a301k">
 
 <!-- Analytics: Umami + Microsoft Clarity (live site only, local previews are skipped) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="31c09f8a-bb38-40d1-b682-4d9293501ad0" data-domains="hrishiux.github.io"></script>
@@ -257,9 +257,9 @@ window.LDQ = function () { var p = new URLSearchParams(location.search), D = { f
 </footer>
 
 <script src="assets/js/main.js?v=20261113b"></script>
-<script src="assets/js/footer-paint.js?v=mx89e7oc" defer></script>
+<script src="assets/js/footer-paint.js?v=mx8a301k" defer></script>
 <script src="assets/js/console-card.js?v=20261201a" defer></script>
-<script src="assets/js/hero.js?v=mx89e7oc"></script>
-<script src="assets/js/hero-gem.js?v=mx89e7oc"></script>
+<script src="assets/js/hero.js?v=mx8a301k"></script>
+<script src="assets/js/hero-gem.js?v=mx8a301k"></script>
 </body>
 </html>

@@ -193,6 +193,7 @@
     }
     try { sessionStorage.setItem('ld-calm', '1'); } catch (e) {}
   }
+  if (Q.get('type') === '2') { H.classList.add('g-type2'); } if (Q.get('type') === '3') { H.classList.add('g-type3'); }   // 3: type 1 sizes, still nothing moves (4 Dec, his pick for now)   // one set of type shapes for every sky (4 Dec; CSS at the end of _land-gem.css)
   if (Q.get('navh') === '1') {
     H.classList.add('g-navh'); var heroEl = document.getElementById('top'), navQ = 0;
     var navCheck = function () { navQ = 0; var b = heroEl.getBoundingClientRect().bottom; H.classList.toggle('g-navin', b < innerHeight * 0.45); };
