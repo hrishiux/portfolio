@@ -15,9 +15,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="../assets/fonts/nao.css?v=20261117a">
+<link rel="stylesheet" href="../assets/fonts/nao.css?v=20261207a">
 <script>document.documentElement.className += " js";</script>
-<link rel="stylesheet" href="../assets/css/style.css?v=20261115d">
+<script>(function (d) { d.classList.add('cs-tinted', 'hd-top'); d.style.setProperty('--hd-tint', '#f7f7fe'); })(document.documentElement);</script>
+<link rel="preload" href="../assets/fonts/archivo-latin-normal-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-latin-italic-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/eb-garamond-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=20261207d">
 <link rel="stylesheet" href="../assets/css/nao-read.css?v=20261115b">
 <!-- Analytics: Umami + Microsoft Clarity (live site only, local previews are skipped) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="31c09f8a-bb38-40d1-b682-4d9293501ad0" data-domains="hrishiux.github.io"></script>
@@ -56,7 +61,7 @@
       <div><dt>Role</dt><dd>Product designer, project owner</dd></div>
       <div><dt>Timeline</dt><dd>August 2022 &ndash; February 2023</dd></div>
       <div><dt>Sector</dt><dd>Fintech, retail broking</dd></div>
-      <div><dt>Target metric</dt><dd>Lead &rarr; Account Created, <span class="nowrap">21.47% &rarr; 60.0%</span></dd></div>
+      <div><dt>Scope</dt><dd>7 onboarding steps &middot; 10M+ users</dd></div>
     </dl>
   </div>
     <div class="cs-work"><div class="cs-stack no-fh no-h"><div class="cs-browser"><div class="flow" data-hflow-svg> <div class="flow__head"> <span class="flow__title mono"><b>NAO 2.0</b> · segment selection</span> <div class="seg" role="group" aria-label="Segment"> <button type="button" data-seg="a" aria-pressed="true">Stocks and MF</button> <button type="button" data-seg="b" aria-pressed="false">Stocks MF and FnO</button> </div> </div> <div class="flow__stage" role="group" aria-label="NAO 2.0 segment selection flow. Stocks and MF: Segment Selection, Bank Validation, Account Aggregator, then Gives Income Proof, or Provides PAN and DOB then PAN Step. Stocks MF and FnO: Segment Selection, Bank Validation, PAN using Equifax, PAN Step."> <div class="flow__canvas"></div> </div> <div class="flow__foot mono"> <span>plays both segments in turn</span>  </div> </div></div><img class="cs-ph" src="../assets/img/nao/m/a-carousel-ph.webp" alt="The first screen: your wealth journey starts here, trusted by 1 crore+ customers, above sign up or log in"></div></div>
@@ -67,7 +72,7 @@
 
     <section class="short" aria-label="In short">
       <dl class="short__grid">
-        <div><dt><i style="--c:var(--sky)"></i>the problem</dt><dd>Upstox is India&rsquo;s Robinhood equivalent, and every new investor starts by opening an account in the app. That flow was losing most of its leads: everything was typed by hand, and nothing was checked until a scrutiny team reviewed the application afterwards.</dd></div>
+        <div><dt><i style="--c:var(--sky)"></i>the problem</dt><dd>Upstox is one of India&rsquo;s leading discount brokerages, and every new investor starts by opening an account in the app. That flow was losing most of its leads: everything was typed by hand, and nothing was checked until a scrutiny team reviewed the application afterwards.</dd></div>
         <div><dt><i style="--c:var(--primary)"></i>what I did</dt><dd>I rebuilt it as blocks the team could reorder from a dashboard, and redesigned six of the steps where people dropped off or were rejected, so each one checks the input while the person is still on it.</dd></div>
         <div><dt><i style="--c:var(--meadow)"></i>result</dt><dd>Successfully redesigned and re-engineered the account opening experience for new customers, with real lifts across the user journey.</dd></div>
       </dl>
@@ -79,36 +84,6 @@
 
 
       <article class="prose">
-
-      <section class="glance" aria-labelledby="glance-t">
-        <p class="glance__label label-mono" id="glance-t">at a glance</p>
-        <figure class="tpl" data-tpl data-mode="after" aria-label="NAO 2.0, Upstox account opening, as seven blocks. Before: everything typed by hand and checked by a scrutiny team after the application was sent. After: each block checks the input while the person is still on it.">
-          <div class="tpl__head">
-            <p class="tpl__title"><b>NAO 2.0 &middot; account opening</b><span class="mono">seven blocks, one template</span></p>
-            <div class="seg" role="group" aria-label="Show account opening">
-              <button type="button" data-set="before" aria-pressed="false">before</button>
-              <button type="button" data-set="after" aria-pressed="true">after</button>
-            </div>
-          </div>
-          <div class="tpl__cms" aria-hidden="true"><b>CMS</b><span>reorder blocks</span><span>explainer videos on or off</span><span>match thresholds</span><span>a template per segment</span></div>
-          <p class="tpl__cms-note mono"><span class="when-after">json rules &darr;</span><span class="when-before">a fixed, hard-coded sequence of steps</span></p>
-          <div class="tpl__track"><ol class="tpl__row">
-            <li class="tpl__b" data-k="signup"><span class="n">01</span><span class="t"><b>Signup</b><small><span class="when-after">number suggested, OTP read for you</span><span class="when-before">phone number typed by hand</span></small></span></li>
-            <li class="tpl__b" data-k="email"><span class="n">02</span><span class="t"><b>Email</b><small><span class="when-after">Google or Apple, one tap</span><span class="when-before">typed by hand, then an OTP</span></small></span></li>
-            <li class="tpl__b" data-k="pan"><span class="n">03</span><span class="t"><b>PAN</b><small><span class="when-after">Equifax check in the background</span><span class="when-before">PAN and date of birth typed by hand</span></small></span></li>
-            <li class="tpl__b" data-k="bank"><span class="n">04</span><span class="t"><b>Bank</b><small><span class="when-after">&#8377;1 penny drop, name matched to PAN</span><span class="when-before">account number typed twice, plus IFSC</span></small></span></li>
-            <li class="tpl__b" data-k="selfie"><span class="n">05</span><span class="t"><b>Selfie</b><small><span class="when-after">liveness checked during capture</span><span class="when-before">a plain camera capture, no guidance</span></small></span></li>
-            <li class="tpl__b" data-k="sign"><span class="n">06</span><span class="t"><b>Signature</b><small><span class="when-after">landscape canvas, stroke check</span><span class="when-before">drawn or photographed, often cut off</span></small></span></li>
-            <li class="tpl__b" data-k="esign"><span class="n">07</span><span class="t"><b>E-sign</b><small><span class="when-after">a Setu frame in place of the NSDL portal</span><span class="when-before">the NSDL government portal</span></small></span></li>
-          </ol></div>
-          <div class="tpl__end">
-            <i aria-hidden="true"><svg viewBox="0 0 16 16"><path class="when-after" d="M3.5 8.3 6.5 11l6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="when-before" d="M8 4v5M8 11.6v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>
-            <p><span class="when-after"><b>Checked on the spot.</b> Each block checks the input while the person is still on it.</span><span class="when-before"><b>Checked afterwards.</b> A scrutiny team reviewed each application once it was sent; 35% were rejected.</span></p>
-          </div>
-          <figcaption class="tpl__foot mono"><span data-hint>drag a block, or switch to before</span><button type="button" data-reset hidden>reset the order</button></figcaption>
-        </figure>
-
-      </section>
 
       <h2 id="summary" data-short="Executive summary">1. Executive summary &amp; overall business objective</h2>
 
@@ -834,7 +809,6 @@
 <script src="../assets/js/footer-paint.js?v=mx7xa08y" defer></script>
 <script src="../assets/js/cs-tilt.js?v=20261112a" defer></script>
 <script src="../assets/js/nao-open-flow.js?v=20261112a" defer></script>
-<script src="../assets/js/nao-tpl.js?v=20261113a" defer></script>
 <script src="../assets/js/nao-bench.js?v=20261113a" defer></script>
 <script src="../assets/js/console-card.js?v=20261201a" defer></script>
 <script src="../assets/js/nao-flows.js?v=20261114a"></script>

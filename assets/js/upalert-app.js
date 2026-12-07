@@ -190,7 +190,7 @@
       }).join('');
 
       var banners = st.banners.map(function (b) {
-        return '<div class="ua-banner ua-banner--' + b + '"><div><p class="ua-banner__t">' + I.alert + 'Attention required</p><p>' + esc(BANNER) + '</p></div>' + btn('banner:' + b, 'Got it', 'ua-pill ua-pill--' + (b === 'critical' ? 'light' : 'solid')) + '</div>';
+        return '<div class="ua-banner ua-banner--' + b + '"><div><p class="ua-banner__t">' + I.alert + 'Attention required</p><p>' + esc(BANNER) + '</p></div>' + btn('banner:' + b, 'Got it', 'ua-pill' + (b === 'critical' ? ' ua-pill--light' : '')) + '</div>';
       }).join('');
 
       var dis = ready ? '' : ' disabled';

@@ -3493,10 +3493,11 @@ html:not([data-w]) .section--works .card--group .card__subs a{ padding:.55rem 0 
 .an-app :is(.an-poster,.an-feat__c){ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none }
 .an-app :is(.an-poster,.an-feat__c) img{ -webkit-user-drag:none; pointer-events:none }
 .an-app .an-hold__ring{ position:absolute; z-index:44; width:58px; height:58px; margin:-29px 0 0 -29px; border-radius:50%; pointer-events:none;
-  background:conic-gradient(var(--red) calc(var(--p, 0) * 1turn), transparent 0); -webkit-mask:radial-gradient(closest-side, transparent 84%, #000 86%); mask:radial-gradient(closest-side, transparent 84%, #000 86%);
+  background:conic-gradient(var(--red) calc(var(--an-ring, 0) * 1turn), transparent 0); -webkit-mask:radial-gradient(closest-side, transparent 84%, #000 86%); mask:radial-gradient(closest-side, transparent 84%, #000 86%);
   opacity:0; animation:an-ring .35s linear .1s forwards }
-@property --p{ syntax:"<number>"; inherits:false; initial-value:0 }
-@keyframes an-ring{ from{ --p:0; opacity:1 } to{ --p:1; opacity:1 } }
+/* 7 Dec: was --p, which made Up.alert's --p (its purple) invalid site-wide, so its solid buttons lost their fill */
+@property --an-ring{ syntax:"<number>"; inherits:false; initial-value:0 }
+@keyframes an-ring{ from{ --an-ring:0; opacity:1 } to{ --an-ring:1; opacity:1 } }
 .an-app .an-hold{ position:absolute; inset:0; z-index:46 }
 .an-app .an-hold__scrim{ position:absolute; inset:0; background:rgb(14 14 24 / .5); animation:an-fade-in .2s ease-out }
 .an-app .an-hold__lift{ position:absolute; margin:0; pointer-events:none; box-shadow:0 18px 40px -10px rgb(0 0 0 / .55); animation:an-lift .22s cubic-bezier(.3,1.4,.5,1) forwards }
@@ -4063,3 +4064,6 @@ html.cs-tinted.hd-top .nav[data-tone]{ -webkit-backdrop-filter:none; backdrop-fi
 /* 15 Nov, his note: inside a fold the first heading lost its top space (.prose h2:first-child is meant for the top of the article), so
    Up.alert's "07 The wider system" sat flush against the "More detail" bar */
 .prose .fold__in > h2:first-child{ margin-top:2rem }
+
+/* 7 Dec, his note: "Got it" read slightly high in its pill (no descenders, tall G t i). Optical nudge down, the beige banner only (the orange one was right as it was). */
+.ua-banner--warning .ua-pill{ padding-top:.5px }
