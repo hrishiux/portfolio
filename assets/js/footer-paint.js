@@ -368,7 +368,7 @@
   var HERE = (document.currentScript && document.currentScript.src) || '';
   (function sign() {
     var a = document.createElement('a'); a.className = 'pg-sign'; a.setAttribute('aria-label', 'The playground');
-    a.href = HERE ? HERE.replace(/assets\/js\/footer-hill\.js.*$/, 'playground.html') : 'playground.html';
+    a.href = HERE ? HERE.replace(/assets\/js\/footer-(?:hill|paint)\.js.*$/, 'playground.html') : 'playground.html';
     a.innerHTML = '<svg viewBox="0 0 74 150" aria-hidden="true">' +
       '<circle class="glow" cx="22" cy="20" r="26" fill="#ffe7a6"/>' +
       '<path d="M30 150V30q0-14-12-14" fill="none" stroke="#173a3a" stroke-width="5" stroke-linecap="round"/>' +
